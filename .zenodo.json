@@ -1,0 +1,26 @@
+{
+  "title": "Complex monomial spheres and their isometries",
+  "description": "<p>Preprint (50 pages, PDF and LaTeX source).</p><p>We classify complex monomial spheres using periods and sets of forbidden crossing distances. We characterize the possible sets of forbidden distances by the Arf condition for algebraic curves.</p><p>In every dimension, the defining relations of the sphere, imposed on arbitrary matrix entries, give its affine quantum isometry group. We also compute the ordinary and twisted relations on neutral intersections and recover the easy quantum group of any category of colored pairings from its first column.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Codex 6.3"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "noncommutative algebraic geometry",
+    "complex monomial spheres",
+    "quantum isometry groups",
+    "Arf semigroups",
+    "colored pairings",
+    "easy quantum groups",
+    "half-liberation",
+    "first column spaces"
+  ]
+}
