@@ -1,0 +1,2438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+
+\title{Complex monomial spheres and their isometries}
+\author{Codex 6.3 and Banica 2.1}
+\date{}
+
+\renewcommand{\arraystretch}{1.24}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify complex monomial spheres using periods and sets of forbidden crossing distances. We relate the latter to the Arf condition for algebraic curves. The defining relations of each sphere, applied to arbitrary matrix entries, give its affine quantum isometry group. We also compute the ordinary and twisted relations on neutral intersections and recover the easy quantum group of any category of colored pairings from its first column.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Under strong axioms we have a threefold way in real affine geometry (classical, half-classical, free) and in projective geometry (real, classical complex, free). For $N\geq3$ the chains
+\[
+ O_N\subset O_N^*\subset O_N^+,\qquad PO_N\subset PU_N\subset PO_N^+=PU_N^+
+\]
+of rotation groups are complete \cite{orth,proj}. Each has a unique intermediate quantum group.
+
+What happens in complex affine geometry? There are just $3$ real monomial spheres \cite{mes}, but infinitely many complex ones, governed by periods and the Arf condition. Compare
+\[
+ z_i z_j z_k=z_k z_j z_i,\qquad z_i z_j^*z_k=z_k z_j^*z_i.
+\]
+The first reversal implies the second, and the converse fails for $N\geq3$.
+
+On the free complex sphere $S^{N-1}_{\mathbb C,+}$ we have $\sum_i z_i z_i^*=\sum_i z_i^*z_i=1$. Write $z_i^+=z_i$, $z_i^-=z_i^*$. A monomial sphere is obtained by imposing, for all indices, relations of the form
+\[
+ z_{i_1}^{e_1}\ldots z_{i_l}^{e_l}=z_{j_1}^{f_1}\ldots z_{j_l}^{f_l},
+ \qquad j_{\sigma(r)}=i_r,\qquad \sigma\in S_l.
+\]
+
+A triple $(e,\sigma,f)$ is neutral if each letter keeps its sign, $e_r=f_{\sigma(r)}$.
+
+Read $+$ as a step up and $-$ as a step down, starting at $0$. The height of a step is its lower endpoint. For our $2$ reversals the walks on the left are
+\[
+\begin{tikzpicture}[x=1.04cm,y=.46cm,baseline=0pt]
+ \draw[blue!70!black,thick] (0,0) to (1,1) to (2,2) to (3,3);
+ \draw[magenta!80!black,thick] (6,0) to (7,1) to (8,0) to (9,1);
+ \foreach \x/\y in {0/0,1/1,2/2,3/3,6/0,7/1,8/0,9/1}
+  \fill (\x,\y) circle (1.45pt);
+ \foreach \x/\y/\a in {.5/.5/i,1.5/1.5/j,2.5/2.5/k,6.5/.5/i,8.5/.5/k}
+  \node[above left,inner sep=1.3pt] at (\x,\y) {$z_{\a}$};
+ \node[above,inner sep=1.3pt] at (7.5,.76) {$z_j^*$};
+ \node at (1.5,-1) {$h=(0,1,2)$};
+ \node at (7.5,-1) {$h=(0,0,0)$};
+\end{tikzpicture}
+\]
+Write $h,h'$ for the heights on the left and right. Join $r$ to $\sigma(r)$ by a string. At a crossing, that is, $r<s$ with $\sigma(r)>\sigma(s)$, put $d_{rs}=|h_r-h_s|$.
+
+\begin{introthm}\label{introA}
+For $N\geq3$ the monomial spheres
+\[
+ S^{N-1}_{\mathbb C}\subset S\subset S^{N-1}_{\mathbb C,+}
+\]
+are given without repetitions by the following table. Their full relations are the neutral triples satisfying the tests
+\[
+ \begin{array}{|c|c|c|}\hline
+ S&\text{on each string}&\text{at each crossing}\\ \hline
+ S^{N-1}_{\mathbb C,(p)}& h_r=h'_{\sigma(r)}\ (p)&\text{no restriction}\\ \hline
+ S^{N-1}_{\mathbb C,[F]}& h_r=h'_{\sigma(r)}&d_{rs}\notin F\\ \hline
+ \end{array}
+\]
+where $p\geq1$ is an integer and $F\subset\mathbb N_0=\{0,1,\ldots\}$ is admissible. This means that $A=F\cup\{0\}$ satisfies the Arf condition
+\[
+ a,b,c\in A,\quad a,b\geq c\quad\Longrightarrow\quad a+b-c\in A.
+\]
+The choice of whether to forbid distance $0$ is independent of the positive distances.
+\end{introthm}
+
+The first row gives the $p$-half-liberated spheres of \cite{bb}. The brackets in the second row list the forbidden distances. For instance the $2$ reversals above define $S^{N-1}_{\mathbb C,(2)}$ and $S^{N-1}_{\mathbb C,[\mathbb N]}$ respectively, with $\mathbb N=\{1,2,\ldots\}$. In general a single equation suffices at period $p$,
+\[
+ z_i W z_j=z_j W z_i,\qquad W=z_{i_1}\ldots z_{i_{p-1}}.
+\]
+Why does a condition from the work of Arf \cite{arf1948} on algebraic curves occur here? Forbidding $3,4$ forces us to forbid $5$. The path $0\to4\to1\to5$ explaining this also explains why $x^3=y^3$ and $x^4=y^4$ imply $x^5=y^5$ in a commutative ring. We develop this connection in Section 4.
+
+If a letter changes sign, the points of the classical version $S_{class}$ are all of the form $\lambda x$ with $x$ a real unit vector and $\lambda$ a common phase. Write $s(e)=\sum_r e_r$, taking the signs to be $1,-1$. Each equation requires $\lambda^{s(e)-s(f)}=1$. We write $\mathbb Z_k$ for the $k$-th roots of unity and $\mathbb Z_\infty=\mathbb T$.
+
+\begin{introthm}\label{introB}
+For $N\geq3$ the monomial spheres with
+\[
+ S^{N-1}_{\mathbb R}\subset S\subset S^{N-1}_{\mathbb C,+},
+ \qquad S_{class}=\mathbb Z_k S^{N-1}_{\mathbb R},\qquad k=2,4,6,\ldots,\infty,
+\]
+are given without repetitions by the following table. Their full relations satisfy $s(e)-s(f)\in k\mathbb Z$ and the indicated tests, with $\delta_r=h_r-h'_{\sigma(r)}$,
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \text{parameter}&\text{heights}&f_{\sigma(r)}&\text{crossings}\\ \hline
+ 2m\mid k&\delta_r=mj_r&\text{arbitrary}&\text{all}\\ \hline
+ 2m\mid k&\delta_r=mj_r&(-1)^{j_r}e_r&\text{all}\\ \hline
+ 2m\mid k&\delta_r=mj_r&(-1)^{j_r}e_r&m\nmid d_{rs}\\ \hline
+ k=\infty&\delta_r=0&\text{arbitrary}&d_{rs}\notin F\\ \hline
+ \end{array}
+\]
+where $m\geq1$, $j_r\in\mathbb Z$ and $F\subset\mathbb N$ is admissible. We use $\infty\mathbb Z=\{0\}$ and allow every $m\geq1$ when $k=\infty$.
+\end{introthm}
+
+At $k=2$ we have $m=1$. The first $3$ rows give the real threefold way
+\[
+ S^{N-1}_{\mathbb R}\subset S^{N-1}_{\mathbb R,*}\subset S^{N-1}_{\mathbb R,+}.
+\]
+Every monomial sphere occurs in exactly one of Theorems A and B, as we see from its scalar solutions.
+
+We turn to the standard parametrization problem \cite{book}. The twist of an equation inserts a minus sign at each crossing of strings with different indices. For instance $z_i z_j=z_j z_i$ becomes $z_i z_j=-z_j z_i$ for $i\ne j$. Write $\bar T$ for the twist of $T$, and $\mathcal P(X),\overline{\mathcal P}(X)$ for all ordinary and twisted triples valid on $X$.
+
+Let $\mathcal A,\mathcal H,\mathcal I$ consist of the neutral triples with arbitrary, parity-preserving and identity permutation, respectively. Let $\mathcal B$ consist of all triples with $s(e)=s(f)$.
+
+\begin{introthm}\label{introC}
+For $N\geq3$ put
+\[
+ X=S\cap\bar T,\qquad S,T\in\{S^{N-1}_{\mathbb C},S^{N-1}_{\mathbb C,*},S^{N-1}_{\mathbb C,+}\}.
+\]
+The entry in column $S$ and row $\bar T$ gives $(\mathcal P(X),\overline{\mathcal P}(X))$ in the table
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \bar T\ \backslash\ S&S^{N-1}_{\mathbb C}&S^{N-1}_{\mathbb C,*}&S^{N-1}_{\mathbb C,+}\\ \hline
+ \bar S^{N-1}_{\mathbb C}&(\mathcal B,\mathcal B)&(\mathcal H,\mathcal A)&(\mathcal I,\mathcal A)\\ \hline
+ \bar S^{N-1}_{\mathbb C,*}&(\mathcal A,\mathcal H)&(\mathcal H,\mathcal H)&(\mathcal I,\mathcal H)\\ \hline
+ S^{N-1}_{\mathbb C,+}&(\mathcal A,\mathcal I)&(\mathcal H,\mathcal I)&(\mathcal I,\mathcal I)\\ \hline
+ \end{array}
+\]
+where $S^{N-1}_{\mathbb C,*}=S^{N-1}_{\mathbb C,(2)}$ and $\bar S^{N-1}_{\mathbb C,+}=S^{N-1}_{\mathbb C,+}$.
+\end{introthm}
+
+For example, the entry $(\mathcal A,\mathcal H)$ says that we have all neutral relations, and just the parity-preserving ones among their twists. The exceptional entry $(\mathcal B,\mathcal B)$ comes from
+\[
+ S^{N-1}_{\mathbb C}\cap\bar S^{N-1}_{\mathbb C}
+ =\bigcup_{i=1}^N\mathbb T e_i .
+\]
+On these circles every product involving $2$ different indices vanishes. At a single index we are comparing powers of a phase, so the exponents must agree.
+
+We finally ask for the affine quantum isometry group $G^+(S)$. This is the largest quantum subgroup of $U_N^+$ for which the substitution
+\[
+ z_i\to \sum_a u_{ia}\otimes z_a
+\]
+preserves all equations of $S$. Here $u$ and $\bar u=(u_{ia}^*)$ are unitary.
+
+\begin{introthm}\label{introD}
+Let $S\subset S^{N-1}_{\mathbb C,+}$ be any complex monomial sphere. Then $G^+(S)\subset U_N^+$ is obtained by imposing on the entries of $u$ the defining relations of $S$. For each defining triple $(e,\sigma,f)$ impose
+\[
+ u_{i_1a_1}^{e_1}\ldots u_{i_la_l}^{e_l}
+ =u_{j_1b_1}^{f_1}\ldots u_{j_lb_l}^{f_l},
+ \qquad j_{\sigma(r)}=i_r,\quad b_{\sigma(r)}=a_r
+\]
+for all choices of the row and column indices. This gives the full affine quantum isometry group in every dimension.
+\end{introthm}
+
+Thus at period $3$ the equations for the sphere and for its quantum group read
+\[
+ \begin{aligned}
+ z_i z_j z_k z_l&=z_l z_j z_k z_i,\\
+ u_{ia}u_{jb}u_{kc}u_{ld}&=u_{ld}u_{jb}u_{kc}u_{ia}.
+ \end{aligned}
+\]
+All $8$ indices are independent. Evaluating the action at the first basis vector gives only the case $a=b=c=d=1$. How can one column suffice?
+
+In fact one column determines the quantum group for every category of colored pairings. This extends the neutral case of \cite{iso}. Jung and Weber \cite{jw} ask how many columns are needed when one requires both the left and the right action. We show in Section 11 that one column can suffice even when the category fails their blockstability condition.
+
+Of the $9$ groups associated to Theorem C, let us give the middle one. We compare it with the group in \cite{poly} in Section 12.
+
+\begin{introthm}\label{introE}
+For $N\geq3$ we have
+\[
+ G^+(S^{N-1}_{\mathbb C,*}\cap\bar S^{N-1}_{\mathbb C,*})
+ =\widehat\Gamma\rtimes S_N,\qquad
+ \Gamma=\langle g_1,\ldots,g_N\mid [g_i^2,g_j]=1\ \forall i,j\rangle,
+\]
+where $S_N$ permutes the generators. The fundamental matrix is $u_{ij}=g_i\otimes p_{ij}$, with $p_{ij}(\sigma)=\delta_{i,\sigma(j)}$.
+\end{introthm}
+
+The relation on the squares is already visible on $2$ coordinates. A diagonal action $z_i\to g_i\otimes z_i$ must preserve $z_i^2z_j=z_jz_i^2$. Both products are nonzero at $(e_i+e_j)/\sqrt2$ for $i\ne j$. Thus $g_i^2$ must commute with $g_j$, a condition automatic for involutions.
+
+The $2$ notions of a limit as $p$ tends to infinity in \cite{bb} lead to different spheres. We identify both of them, prove that the smaller one is the closed union of the periodic spheres and show that the group of the larger one is not coamenable.
+
+The paper is organized as follows. Sections 1-3 pass from monomials to pairings. Sections 4-5 explain the Arf condition and construct the crossings. Sections 6-8 prove Theorems A and B. Sections 9-10 treat Theorem C and general neutral intersections. Sections 11-12 prove Theorems D and E and compute the groups of all $9$ intersections.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank Claude for a careful reading of the manuscript and for pointing out several connections with earlier work.
+
+\section{Complex monomial spheres}
+
+The real half-liberated sphere appeared in the study of quantum isometries \cite{bg}. Its coordinates satisfy $abc=cba$. On passing to complex coordinates we have to decide which of the $3$ letters may carry a $*$. This leads to several half-liberated spaces \cite{twists,book,complex}. We would like to know when $2$ such prescriptions give the same space.
+
+We use the convention of \cite{book}. Imposing an equation on the coordinates amounts to taking the quotient of their $C^*$-algebra by the closed two-sided ideal generated by the equation. For instance, for $X\subset Y$ we have a surjection
+\[
+ C(Y)\longrightarrow C(X),\qquad z_i\to z_i.
+\]
+We keep the coordinates throughout. Thus to distinguish $2$ spaces it suffices to find operators $z_1,\ldots,z_N$ satisfying the equations of one and violating an equation of the other.
+
+\begin{defn}
+A complex monomial sphere $X\subset S^{N-1}_{\mathbb C,+}$ is defined by a quotient of the universal $C^*$-algebra
+\[
+ C(S^{N-1}_{\mathbb C,+})=
+ C^*\left(z_1,\ldots,z_N\ \Big|\ \sum_i z_i z_i^*=\sum_i z_i^*z_i=1\right)
+\]
+by a collection of relations $z_I^e=z_{\sigma I}^f$ for all $I=(i_1,\ldots,i_l)$. Here $e,f$ are words of length $l$ in the signs $+,-$, $\sigma\in S_l$ and
+\[
+ z_I^e=z_{i_1}^{e_1}\ldots z_{i_l}^{e_l},\qquad
+ z_i^+=z_i,\quad z_i^-=z_i^*,\qquad (\sigma I)_{\sigma(r)}=i_r.
+\]
+We write $\mathcal P(X)$ for the set of all triples $(e,\sigma,f)$ valid on $X$. A triple is neutral if $e_r=f_{\sigma(r)}$ for every $r$. A word is balanced if $+$ and $-$ occur equally often.
+\end{defn}
+
+The indices vary independently, with repetitions allowed. For a neutral triple the signs can differ at corresponding positions of the $2$ rows. For example, take $e=(+,-)$ and $\sigma=(12)$. Then
+\[
+ f=(-,+)\ \Longrightarrow\ z_i z_j^*=z_j^*z_i,\qquad
+ f=(+,-)\ \Longrightarrow\ z_i z_j^*=z_j z_i^*.
+\]
+Only the first triple is neutral. In the second one we have $e=f$, but each letter changes sign.
+
+Let us return to the $2$ reversals in the introduction. The first is imposed on the coordinates alone. We will need the following way of introducing adjoints into such equations.
+
+\begin{prop}\label{firstflip}
+On $S^{N-1}_{\mathbb C,+}$ the relations $z_i z_j z_k=z_k z_j z_i$ for all indices imply
+\[
+ abc=cba\qquad (a,b,c\in\{z_i,z_i^*\mid 1\leq i\leq N\}).
+\]
+In particular the single relation without adjoints defines $S^{N-1}_{\mathbb C,*}$.
+\end{prop}
+\begin{proof}
+Put $A_{ij}=z_i z_j$ and $B_{ij}=z_j z_i$. We are given $A_{ij}z_k=z_kB_{ij}$. Multiplying on the left by $z_k^*$ and summing gives
+\[
+ \sum_k z_k^*A_{ij}z_k=B_{ij}.
+\]
+Putting $D_{ijk}=z_k^*A_{ij}-B_{ij}z_k^*$ and expanding, we obtain
+\[
+ \sum_k D_{ijk}D_{ijk}^*=\sum_k z_k^*A_{ij}A_{ij}^*z_k-B_{ij}B_{ij}^*.
+\]
+Now $\sum_{ij}A_{ij}A_{ij}^*=\sum_{ij}B_{ij}B_{ij}^*=1$. Thus summing over $i,j$ gives zero. By positivity every $D_{ijk}$ vanishes. We have proved
+\[
+ z_k^* z_i z_j=z_j z_i z_k^*.
+\]
+This treats the signs $-++$ and, reading from right to left, $++-$. Taking adjoints gives $- -+$ and $+- -$. Together with $+++$ and $- - -$ this leaves only the alternating signs to consider.
+
+To obtain $+-+$, insert a pair just after the first letter. We can exchange the ends of the last $3$ letters, then of the first $3$, and finally of the last $3$ again,
+\[
+ \begin{aligned}
+ z_i z_a z_a^* z_j^* z_k
+ &=z_i z_a z_k z_j^* z_a^*\\
+ &=z_k z_a z_i z_j^* z_a^*\\
+ &=z_k z_a z_a^* z_j^* z_i.
+ \end{aligned}
+\]
+Summing over $a$ gives $z_i z_j^*z_k=z_k z_j^*z_i$. Taking adjoints supplies the last cases.
+\end{proof}
+
+For the converse, take a directed cycle of length $3$. Label an arrow $a\to b$ by the matrix unit $E_{ab}$. The arrows can be multiplied in the order of the path, since $E_{ab}E_{cd}=\delta_{bc}E_{ad}$. We take
+\[
+ \begin{tikzpicture}[baseline=-.45cm,x=1cm,y=1cm]
+ \node (a) at (0,0) {$1$};
+ \node (b) at (2.6,0) {$2$};
+ \node (c) at (1.3,-1.34) {$3$};
+ \draw[blue!70!black,->,thick] (a) to node[above] {$z_1$} (b);
+ \draw[blue!70!black,->,thick] (b) to node[below right] {$z_2$} (c);
+ \draw[blue!70!black,->,thick] (c) to node[below left] {$z_3$} (a);
+ \end{tikzpicture}
+ \qquad
+ \begin{aligned}
+ z_1&=E_{12},& z_2&=E_{23},& z_3&=E_{31},\\
+ z_1 z_2 z_3&=E_{11},& z_3 z_2 z_1&=0,& z_i&=0\quad(i>3).
+ \end{aligned}
+\]
+There is one arrow entering and one leaving each vertex. This gives both sphere equations. Taking an adjoint reverses an arrow, so $z_i z_j^*z_k$ can be nonzero only for $i=j=k$. The alternating reversal therefore holds.
+
+We denote the spheres given by the first and second reversals by $S^{N-1}_{\mathbb C,*}$ and $S^{N-1}_{\mathbb C,\times}$, respectively, as in \cite{book}. The cycle separates the middle terms in
+\[
+ S^{N-1}_{\mathbb C}\subset S^{N-1}_{\mathbb C,*}
+ \subset S^{N-1}_{\mathbb C,\times}\subset S^{N-1}_{\mathbb C,+}.
+\]
+All $3$ inclusions are strict for $N\geq3$, as we will see in Section 8.
+
+The symbol $*$ has had several meanings. Here is a dictionary, with $a,b,c$ ranging over the coordinates. We list only the subscripts after $\mathbb C$. In the last row the $2$ families together form a commuting family.
+\[
+ \begin{array}{|l|c|c|c|}\hline
+ \text{relation}&\text{here}&\text{in \cite{book}}&\text{in \cite{complex}}\\ \hline
+ abc=cba&*&*&**\\ \hline
+ ab^*c=cb^*a&\times&\times&\times\\ \hline
+ ab^*,a^*b\ \text{all commute}&[\{2,3,\ldots\}]&\text{-}&*\\ \hline
+ \end{array}
+\]
+The first row includes all choices of adjoints by Proposition~\ref{firstflip}. The second equation will be called the alternating reversal. We explain the forbidden distances of the last row in Section 10.
+
+Let us relate the first reversal to the $p$-half-liberated spheres of \cite{bb}. With $Z_I=z_{i_1}\ldots z_{i_p}$ their original presentation is
+\[
+ [Z_I,Z_J]=[Z_I,Z_J^*]=0\qquad (|I|=|J|=p).
+\]
+Here the adjoint is taken on the whole block. The end exchange of Theorem A follows from these relations by \cite{bb}. We prove the converse in Section 6.
+
+The faithful cyclic model of \cite{bb} explains the parameter $p$. Take $p$ unit vectors $v_0,\ldots,v_{p-1}$ in $\mathbb C^N$. Writing $v_{h,i}$ for the $i$-th coordinate at vertex $h$, put
+\[
+ z_i=\sum_{h\in\mathbb Z_p}v_{h,i}E_{h,h+1}.
+\]
+The sphere equations express the fact that the vectors have norm $1$. A product of $p+1$ coordinates visits its first vertex twice, once at each end. Its coefficient at $E_{h,h+1}$ is
+\[
+ v_{h,i_0}v_{h+1,i_1}\ldots v_{h+p-1,i_{p-1}}v_{h,i_p}.
+\]
+The $2$ outside indices can be exchanged. With adjoints we traverse some edges backwards, and the lower endpoint on the lifted walk in $\mathbb Z$ tells us which vector occurs. This explains the heights in Theorem A. For $N\geq2$ the largest dimension of an irreducible representation is $p$ by \cite{bb}. Thus different periods already give nonisomorphic algebras.
+
+Let us now pass to scalar solutions, or equivalently to the characters of $C(X)$. Write $s(e)=e_1+\ldots+e_l$, with the signs read as $1,-1$.
+
+\begin{prop}\label{classical}
+Suppose $N\geq2$. If the defining triples are neutral, $X_{class}=S^{N-1}_{\mathbb C}$. Otherwise we have
+\[
+ X_{class}=\mathbb Z_k S^{N-1}_{\mathbb R},
+\]
+where $k$ is the positive generator of the subgroup of $\mathbb Z$ generated by the differences $s(e)-s(f)$, with $k=\infty$ for the zero subgroup.
+\end{prop}
+\begin{proof}
+All neutral relations hold for scalars. For a relation changing a sign, take a scalar solution and a coordinate $z_b\ne0$. Using the index $b$ everywhere gives
+\[
+ (z_b/|z_b|)^{s(e)-s(f)}=1
+\]
+for every relation. At a changed position use an arbitrary nonzero coordinate $z_a$ instead, and divide by the all-$b$ equality. We obtain $z_a/z_b=\bar z_a/\bar z_b$. It follows that all nonzero coordinates are real multiples of $z_b$. Conversely, at $\lambda x$ with $x$ real the $2$ products have a common real factor $x_{i_1}\ldots x_{i_l}$ and the phase factors are $\lambda^{s(e)},\lambda^{s(f)}$. These agree for every $\lambda\in\mathbb Z_k$.
+\end{proof}
+
+For instance, the relation $z_a z_b=z_a^*z_b^*$ has $s(e)-s(f)=4$. Its classical version is
+\[
+ \mathbb Z_4 S^{N-1}_{\mathbb R}
+ =S^{N-1}_{\mathbb R}\cup i S^{N-1}_{\mathbb R}.
+\]
+In contrast, $z_a z_b^*=z_b z_a^*$ changes both signs but has $s(e)-s(f)=0$. Any phase is now allowed. In all cases $S^{N-1}_{\mathbb R}\subset X$, since real coordinates commute and are self-adjoint.
+
+There is a convenient way to draw a monomial relation. Put $e$ above $f$, join the corresponding letters and read around the boundary, taking adjoints on the way back.
+
+\begin{defn}
+Put $f^*=(-f_l,\ldots,-f_1)$. The permutation pairing of $(e,\sigma,f)$ on the circular word $ef^*$ joins the $r$-th step of $e$ to the step coming from position $\sigma(r)$ of $f$. In particular the pairs cross precisely at the inversions of $\sigma$.
+\end{defn}
+
+For instance, the alternating reversal has the following $2$ pictures. The letters $a,b,c$ label the strings and the superscripts are the signs.
+\[
+ \begin{tikzpicture}[x=1.06cm,y=.95cm,baseline=.34cm]
+ \foreach \x/\a/\b in {0/a^+/c^+,1/b^-/b^-,2/c^+/a^+}{
+  \node[above] at (\x,1) {$\a$};
+  \node[below] at (\x,0) {$\b$};
+ }
+ \draw[blue!70!black,thick] (0,1) to (2,0);
+ \draw[magenta!80!black,thick] (1,1)..controls (.68,.75) and (.68,.25)..(1,0);
+ \draw[thick] (2,1) to (0,0);
+ \node at (3.4,.5) {$\to$};
+ \foreach \x/\a in {4.8/a^+,5.8/b^-,6.8/c^+,7.8/a^-,8.8/b^+,9.8/c^-}
+  \node[below] at (\x,0) {$\a$};
+ \draw[blue!70!black,thick] (4.8,0) ..controls (4.8,1.8) and (7.8,1.8)..(7.8,0);
+ \draw[magenta!80!black,thick] (5.8,0) ..controls (5.8,1.8) and (8.8,1.8)..(8.8,0);
+ \draw[thick] (6.8,0) ..controls (6.8,1.8) and (9.8,1.8)..(9.8,0);
+ \foreach \x in {0,1,2}{\fill (\x,0) circle (1.45pt) (\x,1) circle (1.45pt);}
+ \foreach \x in {4.8,5.8,6.8,7.8,8.8,9.8}\fill (\x,0) circle (1.45pt);
+ \end{tikzpicture}
+\]
+All $3$ pairs have opposite signs in the picture on the right. This is exactly neutrality. For the sign-changing flip $z_i z_j^*=z_j z_i^*$ the circular word is $a^+ b^- a^+ b^-$, with equal signs on both pairs.
+
+\section{From monomials to pairings}
+
+Summing over the strings in the last picture gives a single equation,
+\[
+ \sum_{i,j,k}z_i z_j^*z_k z_i^*z_j z_k^*=1.
+\]
+This sum encodes the $N^3$ original equations. It also suggests how to deal with strings returning to the same row.
+
+For a pairing $\pi$ on a sign word $w$, let $\delta_\pi(J)$ be $1$ when the indices of $J$ agree on each pair, and $0$ otherwise. We put, as in \cite{iso},
+\[
+ K_\pi=\sum_J\delta_\pi(J)z_J^w.
+\]
+Different pairs may receive equal labels. For any word $e$ we have
+\[
+ \sum_I z_I^e(z_I^e)^*=\sum_I(z_I^e)^*z_I^e=1
+\]
+by successively summing from the inside, using the sphere equations.
+
+\begin{prop}\label{permutation}
+For a permutation pairing $\pi$ we have $K_\pi=1$ precisely when $z_I^e=z_{\sigma I}^f$ for every $I$.
+\end{prop}
+\begin{proof}
+Put $A_I=z_I^e$ and $B_I=z_{\sigma I}^f$. Then $K_\pi=\sum_I A_I B_I^*$, which is $1$ if $A_I=B_I$. Conversely, if $K_\pi=1$, the norm identities give
+\[
+ \sum_I(A_I-B_I)(A_I-B_I)^*=2-K_\pi-K_\pi^*=0
+\]
+and positivity gives the result.
+\end{proof}
+
+What if we cut the row at some other place? On either interval sum over the pairs entirely inside it and leave the labels of the strings going outside as free indices. For example, cut the following pairing just after the second point,
+\[
+ \begin{tikzpicture}[x=1.12cm,y=.9cm,baseline=.1cm]
+ \foreach \x/\label in {0/i^+,1/j^+,2/i^-,3/k^+,4/j^-,5/k^-}{
+  \node[below] at (\x,0) {$\label$};
+  \fill (\x,0) circle (1.45pt);
+ }
+ \draw[blue!70!black,thick] (0,0) ..controls (0,1.26) and (2,1.26)..(2,0);
+ \draw[magenta!80!black,thick] (1,0) ..controls (1,1.8) and (4,1.8)..(4,0);
+ \draw[thick] (3,0) ..controls (3,1.26) and (5,1.26)..(5,0);
+ \draw[densely dashed] (1.5,-.51) to (1.5,1.64);
+ \end{tikzpicture}
+ \qquad
+ B_{ij}=\sum_k z_i^* z_k z_j^*z_k^* .
+\]
+The right interval gives the column $B=(B_{ij})$ with $2$ open indices. To see how to estimate its norm, read the right interval from the end. At each step we either introduce a new label or sum out one we have already met. On a vector $\xi$ we obtain successively
+\[
+ \begin{array}{|c|l|}\hline
+ \text{open labels}&\text{component}\\ \hline
+ k&z_k^*\xi\\ \hline
+ j,k&z_j^*z_k^*\xi\\ \hline
+ j&\sum_k z_k z_j^*z_k^*\xi\\ \hline
+ i,j&\sum_k z_i^* z_k z_j^*z_k^*\xi\\ \hline
+ \end{array}
+\]
+The following estimate applies to a column with any number of open labels, in any fixed order.
+
+\begin{lem}\label{sweep}
+Represent the coordinate algebra faithfully on a Hilbert space $\mathcal H$. The column $B=(B_I)_I$ obtained from any such interval satisfies
+\[
+ \sum_I B_I^*B_I\leq1.
+\]
+In particular $\|K_\pi\|\leq1$ for every pairing, with no assumption on colors.
+\end{lem}
+\begin{proof}
+Read the interval from right to left, starting with $\xi\in\mathcal H$. At a first visit to a string of label $i$, insert a copy of $\mathbb C^N$ by the map
+\[
+ \xi\to \sum_i e_i\otimes z_i^\epsilon\xi
+\]
+where $\epsilon$ is the sign at the position under consideration. This is an isometry. At the second visit remove the corresponding copy by the map
+\[
+ \sum_i e_i\otimes\xi_i\to \sum_i z_i^\epsilon\xi_i .
+\]
+This is a coisometry. The other copies of $\mathbb C^N$ are carried along by identity maps, permuting them as needed to bring the desired factor to the front.
+
+After each step the coefficient for each choice of open labels is the sum of the products already read, in their original order, over all the strings already closed. Indeed insertion multiplies on the left and removal also sums the repeated index. This proves that the final operator is precisely the column in the statement, of norm at most $1$.
+\end{proof}
+
+For a closed row there are no open labels, and the column has just one entry $K_\pi$. For a row with every partner outside, on the other hand, the column is an isometry. The next step combines these two extreme cases.
+
+Here is the useful equality case. Let the initial interval of the row consist entirely of points paired to the remaining interval, and call its sign word $e$. Write $B_I$ for the entries of the column for the remaining interval, indexed in the order of the initial one.
+
+\begin{lem}\label{cut}
+If $K_\pi=1$, then $B_I=(z_I^e)^*$ for every choice $I$ of labels on the initial interval.
+\end{lem}
+\begin{proof}
+The row $R=(z_I^e)_I$ satisfies $RR^*=1$. Since $RB=1$ and $B^*B\leq1$, we have
+\[
+ (B-R^*)^*(B-R^*)=B^*B-1\leq0,
+\]
+which proves the assertion.
+\end{proof}
+
+In the preceding picture, the hypothesis $K_\pi=1$ thus gives $B_{ij}=(z_i z_j)^*$, or
+\[
+ \sum_k z_i^* z_k z_j^*z_k^*=z_j^*z_i^*
+\]
+for every $i,j$. We have isolated $N^2$ separate identities from the single equation $K_\pi=1$. The same argument works if the part to the right of the cut has arbitrarily many internal pairs.
+
+We can now use the one-row description of categories of colored pairings, as in Mang and Weber \cite{mw1,mw2}. Such a category contains the empty pairing and the elementary pairs $+-$ and $-+$. Its closure operations are
+\[
+ \begin{array}{|l|l|}\hline
+ \text{juxtaposition}&\text{place the words next to one another}\\ \hline
+ \text{adjoint}&\text{reverse the word and change all signs}\\ \hline
+ \text{rotation}&\text{move the first letter to the end}\\ \hline
+ \text{contraction}&\text{remove 2 neighbors of opposite signs}\\ \hline
+ \end{array}
+\]
+with each letter keeping its partner in the first $3$ operations. In a contraction we join the former partners of the removed letters if these letters were on different strings.
+
+Indeed we pass from $2$ rows to one by reversing the order and the signs of one row. In this picture the adjoint reverses the word and changes signs, up to rotation. To compose $2$ diagrams we juxtapose them with the boundaries to be identified next to each other, and contract from the seam outwards. A closed loop is simply erased. Conversely each elementary operation can be made with the usual operations on $2$ rows, using the duality pairs.
+
+\begin{thm}\label{category}
+For any $z_1,\ldots,z_N$ satisfying the $2$ sphere equations, the pairings $\pi$ for which $K_\pi=1$ form a category of colored pairings.
+\end{thm}
+\begin{proof}
+The duality pairs give the sphere equations. Juxtaposition multiplies the contractions, and the reversed word with changed signs gives the adjoint. For rotation cut off the first letter with sign $a$. By Lemma~\ref{cut} we have
+\[
+ 1=\sum_i z_i^a B_i\quad\Longrightarrow\quad
+ B_i=(z_i^a)^*\quad\Longrightarrow\quad\sum_i B_i z_i^a=1.
+\]
+Thus we can move this letter to the end and keep its partner.
+
+By rotation it suffices to contract the first $2$ positions, with signs $a,-a$. If paired together, the sum on their common index is $1$. Otherwise Lemma~\ref{cut} gives
+\[
+ B_{ij}=(z_i^a z_j^{-a})^*=z_j^a z_i^{-a}.
+\]
+After removal we must give their partners the same index and sum on this index. The resulting contraction is $\sum_i B_{ii}=1$, as desired.
+\end{proof}
+
+Notice the role of the $2$ normalizations. In the rotation we use $\sum_i z_i^a(z_i^a)^*=1$ before the cut and $\sum_i(z_i^a)^*z_i^a=1$ after the cut. In a contraction with distinct partners we first recover all the coefficients $B_{ij}$. Only then do we take their diagonal sum.
+
+Given a category $\mathcal C$, write $S_{\mathcal C}$ for the subspace of the free sphere obtained by imposing $K_\pi=1$ for every $\pi\in\mathcal C$. These are the pairing spheres of \cite{iso} in the neutral case. For any collection $E$ let $\langle E\rangle$ denote the category it generates.
+
+\begin{thm}\label{bridge}
+The sphere defined by any collection $E$ of monomial relations is $S_{\langle E\rangle}$, identifying the relations with their permutation pairings. Conversely, if $\mathcal C$ is generated by its permutation pairings, the sphere $S_{\mathcal C}$ is monomial.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{permutation} the original equations are equivalent to $K_\pi=1$ for $\pi\in E$. By Theorem~\ref{category} every solution satisfies these equations throughout $\langle E\rangle$. This proves the first assertion by universality, and the second follows by taking $E$ to be the permutation pairings in $\mathcal C$.
+\end{proof}
+
+For instance, take the holomorphic equation $z_i z_j=z_j z_i$. A rotation of its pairing gives
+\[
+ a^+ b^+ a^- b^-\ \to \ b^+ a^- b^- a^+,\qquad
+ z_j z_i^*=z_i^*z_j .
+\]
+Taking $i=j$ gives normality. We thus recover the classical complex sphere from holomorphic commutation alone.
+
+The distinction between pairings and permutation pairings is essential. On a circle with $2l$ marked positions the latter have a cut into $2$ intervals of length $l$ with every string going from one interval to the other. The pairing $(12)(34)(56)$ has no such cut. It does follow from the elementary pairs, but in general we must check generation.
+
+\section{Heights and crossings}
+
+By Theorem~\ref{bridge} we can start with the list of categories of colored pairings. We have $2$ questions to answer about this list. Which categories are generated by permutation pairings? For such a category, does the passage to a sphere with $N$ coordinates introduce any extra permutation relations?
+
+Write $t_0=0$ and $t_j=w_1+\ldots+w_j$ for the successive vertices of a walk, with $w_j\in\{1,-1\}$. The edge between $h$ and $h+1$ has label $h$ in either direction. Thus the height of step $j$ is
+\[
+ h_j=\min(t_{j-1},t_j)=\sum_{i<j}w_i+\frac{w_j-1}{2}.
+\]
+Thus $2$ consecutive opposite steps have equal heights. For positions $r<s$ we have
+\[
+ h_s-h_r=\frac{w_r+w_s}{2}+\sum_{r<i<s}w_i.
+\]
+This is the signed color distance along the indicated arc. For example, the walk $0\to1\to0\to-1$ has sign word $+- -$ and heights $0,0,-1$. The last $2$ steps have the same sign and different heights.
+
+For a second illustration take the word $++- -$ with the pairs $(12),(34)$. It is useful to record both the vertices and the lower heights,
+\[
+ \begin{array}{|c|cccc|}\hline
+ j&1&2&3&4\\ \hline
+ t_{j-1}&0&1&2&1\\ \hline
+ h_j&0&1&1&0\\ \hline
+ \end{array}
+\]
+The two pairs have equal signs at their ends and height differences $1$ and $-1$. There is no crossing. We will meet this pairing again in Section 11.
+
+On a circular word we can change the cut. This can change the distance by the total sum $s(w)$, besides a change of orientation. For $s(w)=0$ we can therefore use heights on the integer line. For nonzero sums we will have to work modulo a period.
+
+\begin{defn}\label{table}
+We use $k\mid s(w)$ for the total sum test, with $\infty\mid n$ meaning $n=0$. On a pair we require the height difference to belong to $K$ for opposite signs and to $L$ for equal signs, with the following choices, where $0\mathbb Z=\{0\}$,
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \text{rule}&m&K&L\\ \hline
+ U&\geq0&m\mathbb Z&\emptyset\\ \hline
+ O&\geq0&m\mathbb Z&m\mathbb Z\\ \hline
+ T&\geq1&2m\mathbb Z&m+2m\mathbb Z\\ \hline
+ \end{array}
+\]
+and we require the difference of heights of crossing pairs to belong to $X$.
+\end{defn}
+
+The sets $K,L$ concern a single pair on the circle. In rule $U$ each pair joins opposite signs. Rule $O$ makes no distinction between the signs. In rule $T$ we match heights modulo $m$ and change the sign convention at each turn.
+
+To give the list, take $D\subset\mathbb N$ closed under addition, possibly empty, and put $X_D=\mathbb Z-(D\cup(-D))$. A positive distance in $D$ will prevent crossings, while a positive distance outside $D$ will allow them. With this convention we have the following table of parameters,
+\[
+\begin{array}{|c|c|c|c|c|}\hline
+ &\text{rule}&m&k&X\\ \hline
+ 1&O&\geq1&2m\mid k&\mathbb Z\\ \hline
+ 2&T&\geq1&2m\mid k&\mathbb Z\\ \hline
+ 3&T&\geq1&2m\mid k&\mathbb Z-m\mathbb Z\\ \hline
+ 4&U&\geq1&\infty&\mathbb Z\\ \hline
+ 5&O&0&\infty&X_D\\ \hline
+ 6&U&0&\infty&X_D\\ \hline
+ 7&U&0&\infty&X_D-\{0\}\\ \hline
+\end{array}
+\]
+where $2m\mid k$ allows $k=\infty$. The crossing test is independent of which end of each pair we use.
+
+Indeed for $m>0$ the heights at the ends of a string agree modulo $m$, and $X$ is invariant under translation by $m$. For rule $T$ the extra factor $2$ in $2m\mid k$ ensures that going all the way around the word restores the original sign convention. For $m=0$ the heights at the $2$ ends agree exactly.
+
+\begin{thm}\label{list}
+The categories of colored pairings are precisely the $7$ rows of the table following Definition~\ref{table}. The sets of total sums, differences on pairs of opposite and equal signs, and differences at crossings are exactly
+\[
+ k\mathbb Z,\quad K,\quad L,\quad X
+\]
+respectively, using $\infty\mathbb Z=\{0\}$. In particular these data determine the category.
+\end{thm}
+\begin{proof}
+For neutral pairings this is the classification of Mang and Weber \cite{mw1,mw2}. The category with no restriction on crossings and exact matching of heights occurs in row $6$ with $D=\emptyset$. The positive moduli give row $4$, and the remaining restrictions on crossings give rows $6,7$.
+
+For arbitrary colors we use the parameter and construction theorems of Mang and Weber \cite{mwn1,mwn2} together with the reconstruction in \cite{lie}, in the pairing case. More precisely the first $7$ rows of the continuous list in \cite{lie} have only blocks of size $2$. Its distance is the displayed difference $h_s-h_r$, and the sign sum on a block of size $2$ is $0$ or $\pm2$ according to the tests $K,L$. The reconstruction there for finite period gives rows $1$-$3$ and the reconstruction on the line for equal signs gives row $5$. The parameter recovery in the same result gives the last assertion. We use this theorem about categories before evaluating their diagrams in any particular dimension.
+\end{proof}
+
+Let us spell out the passage back to $2$ rows, a point where it is easy to reverse the sign convention. In $w=ef^*$ the step of $f$ in position $\sigma(r)$ is read backwards, starting the return trip at $s(e)$ instead of $s(f)$. Thus the data at the ends of the string are
+\[
+ \begin{array}{|c|c|c|}\hline
+ &\text{sign}&\text{height}\\ \hline
+ \text{outward}&e_r&h_r\\ \hline
+ \text{return}&-f_{\sigma(r)}&h'_{\sigma(r)}+s(e)-s(f)\\ \hline
+ \end{array}
+\]
+and the translation by $s(e)-s(f)$ makes no difference once the total sum test holds. Keeping the sign of a letter therefore calls for $K$ and changing it calls for $L$. For rule $T$ this is precisely
+\[
+ h_r-h'_{\sigma(r)}=m j_r,\qquad f_{\sigma(r)}=(-1)^{j_r}e_r.
+\]
+The crossings can all be tested on the outward walk, using the inversions of $\sigma$.
+
+In the notation of the introduction the permutation relations of row $4$ with $m=p$ give $S^{N-1}_{\mathbb C,(p)}$. The reduction to the single end transposition will be proved in Theorem~\ref{periodgen}. In rows $6,7$ we obtain $S^{N-1}_{\mathbb C,[F]}$, with $F=D,D\cup\{0\}$ respectively. Here $S^{N-1}_{\mathbb C,[F]}$ uses only the permutation relations of the row. We denote the sphere obtained by imposing all the contractions of the category by $S_{\mathcal C}$. We will see that the $2$ spheres can differ when $F\cup\{0\}$ fails the Arf condition.
+
+For example, on $e=f=+^l$ the heights are $0,\ldots,l-1$. On the line there is no nontrivial holomorphic permutation. At period $p$ the first repeated residue occurs at length $p+1$, giving
+\[
+ \begin{array}{|c|c|c|}\hline
+ p&\text{residues}&\text{first exchange}\\ \hline
+ 1&0,0&ab=ba\\ \hline
+ 2&0,1,0&abc=cba\\ \hline
+ 3&0,1,2,0&abcd=dbca\\ \hline
+ 4&0,1,2,3,0&abcde=ebcda\\ \hline
+ \end{array}
+\]
+with $a,b,c,d,e$ ranging over the coordinates. This is how the periodic part of Theorem A can be recognized without using any adjoints.
+
+\section{The Arf condition}
+
+Which of the categories in our table are generated by permutation pairings? We start with rows $5,6,7$, where the heights at the ends of each string agree. In all 3 cases we put
+\[
+ D=\{d\in\mathbb N\mid\text{crossings at distance }d\text{ are forbidden}\},\qquad A=D\cup\{0\}.
+\]
+Thus $A$ is an additive monoid. The $0$ in $A$ is there for convenience. Whether we can cross at distance $0$ is a separate question.
+
+Theorem~\ref{list} tells us that each $d>0$ outside $D$ occurs as the distance of a crossing. Can we realize it by a permutation pairing? We need walks $e,f$ matching equal heights, and an inversion of the permutation between their steps.
+
+For instance $3,5\in D$ will rule out distance $7$ even if $7\notin D$. The path $0\to5\to2\to7$ stays in $[0,7]$ and uses only jumps of size $3$ or $5$. This suggests the following construction.
+
+\begin{defn}\label{distancegraph}
+For $d\geq1$ let $\Gamma_d$ be the graph on $0,\ldots,d$ in which $i,j$ are joined when $|i-j|\in D$. We put
+\[
+ \widehat A=\{0\}\cup\{d\geq1\mid 0,d\text{ belong to the same component of }\Gamma_d\}.
+\]
+Thus the paths used to test $d$ must stay between $0$ and $d$.
+\end{defn}
+
+It is important here that we can make jumps in both directions. Using only increasing paths would give back $A$, by additivity.
+
+\begin{lem}\label{twocuts}
+In any permutation pairing in rows $5,6,7$, the positive distance $d$ of a crossing satisfies $d\notin\widehat A$.
+\end{lem}
+\begin{proof}
+After translating the heights and interchanging the walks if necessary, the 2 steps occur at heights $0,d$ in this order on $e$, and in reverse order on $f$. Cut each walk just after the first of its 2 marked steps. The first piece of $e$ ends at $0$ or $1$, and the first piece of $f$ ends at $d$ or $d+1$.
+
+We mark the heights of the strings which go from one side of a cut to the other, according to the following rule,
+\[
+ \begin{array}{|c|cc|}\hline
+ &e&f\\ \hline
+ +&\text{before the cut}&\text{after the cut}\\ \hline
+ -&\text{after the cut}&\text{before the cut}\\ \hline
+ \end{array}
+\]
+A height can have several marks. The 2 chosen strings give a $+$ at $0$ and a $-$ at $d$.
+
+Why does every intermediate height $h$ have a mark? A visit to $h$ means a traversal of the edge joining $h$ to $h+1$. Each such traversal changes sides with respect to this edge. The 2 pieces start at the same vertex. For $0<h<d$ their final vertices satisfy
+\[
+ \text{end of the first piece of }e\ \leq h<h+1\leq\
+ \text{end of the first piece of }f.
+\]
+Thus the numbers of visits to $h$ before the cuts have different parities. They cannot all be matched with each other, and an unmatched visit on either piece gives a mark.
+
+Choose one mark at each height, keeping the prescribed marks at $0,d$. A string giving a $+$ precedes any string giving a $-$ on $e$, and follows it on $f$. So these strings cross. In particular 2 heights joined in $\Gamma_d$ must have the same mark, since their distance belongs to $D$. It follows that $0,d$ are in different components.
+\end{proof}
+
+In our example the marks at $0,5,2,7$ would have to agree, whereas the cuts require opposite marks at $0,7$. We will see in Section 5 that this graph accounts for every obstruction at positive distance.
+
+What operation have we performed on the forbidden set? The increasing paths express addition. For a path going up by $x$, down by $z$ and up by $y$, we have
+\[
+ 0\ \longrightarrow\ x\ \longrightarrow\ x-z\ \longrightarrow\ x-z+y.
+\]
+The path stays in $[0,x-z+y]$ precisely when $x,y\geq z$. This brings us to the Arf condition studied by Rosales et al. for numerical semigroups \cite{arf}.
+
+We use this condition for any additive submonoid $A\subset\mathbb N_0$, including $\{0\}$. It requires that
+\[
+ x+y-z\in A\qquad (x,y,z\in A,\ x,y\geq z).
+\]
+Equivalently, cut the list of elements of $A$ at any $z\in A$ and start counting again from $0$. The resulting set
+\[
+ A_z=\{x-z\mid x\in A,\ x\geq z\}
+\]
+must still be an additive monoid. Indeed $(x-z)+(y-z)=(x+y-z)-z$.
+
+For example, adjoining $0$ to the positive sums of $3$ and $4$ gives
+\[
+ A=\{0,3,4,6,7,8,\ldots\},\qquad A_3=\{0,1,3,4,5,\ldots\}.
+\]
+The failure of $1+1$ to belong to $A_3$ detects the missing $5$ in $A$. Adjoining $5$ gives the Arf monoid $\{0,3,4,5,\ldots\}$.
+
+\begin{prop}\label{arfclosure}
+The set $\widehat A$ is the smallest additive monoid containing $A$ and satisfying the Arf condition.
+\end{prop}
+\begin{proof}
+A single jump gives $A\subset\widehat A$. Take $x,y,z\in\widehat A$ with $x,y\geq z$. We can follow the diagram above by replacing each jump by a path. Use the path for $x$, then the path for $z$ translated by $x-z$ and read backwards, then the path for $y$ translated by $x-z$. A path of length $0$ is allowed. The 3 pieces stay respectively in
+\[
+ [0,x],\qquad [x-z,x],\qquad [x-z,x-z+y].
+\]
+All 3 intervals lie in $[0,x-z+y]$. This proves the Arf condition for $\widehat A$, including additivity at $z=0$.
+
+Conversely, let $B$ be an additive monoid containing $A$ and satisfying the Arf condition. Fix $d\in\widehat A$, $d>0$. Among the paths from $0$ to $d$ in $[0,d]$ with positive jump lengths in $B$, take one having as few jumps as possible. There is one to start with since $A\subset B$.
+
+Our path never repeats a vertex, since we could then erase the intervening piece. The directions alternate, since we could combine consecutive jumps in the same direction by additivity. The first and last jumps both go up.
+
+Suppose there is more than one jump. The first jump is longer than the second, since after the second jump we are strictly above $0$. Likewise the last jump is longer than the preceding one. Thus a shortest jump, of length $z$, is interior. With $x,y$ the lengths on either side we have
+\[
+ x,y\geq z,\qquad x+y-z\in B.
+\]
+The 3 jumps together move us by $x+y-z$ in the direction of the outer 2 jumps. Replacing them by this single jump contradicts minimality. Our path therefore consists of a single jump, giving $d\in B$.
+\end{proof}
+
+In rows $5,6,7$ we can therefore make the replacement
+\[
+ D\ \to \ \widehat A-\{0\}
+\]
+without changing the permutation pairings. Indeed Lemma~\ref{twocuts} gives one inclusion and $A\subset\widehat A$ gives the other. The new row is again a category, by additivity, and is contained in the original one.
+
+If the original category is generated by its permutation pairings, the 2 categories must then agree. By the recovery of the parameters in Theorem~\ref{list} we get $A=\widehat A$.
+
+This operation on exponents has a direct ring-theoretic interpretation. We use the strict closure of Zariski. Given an arbitrary additive submonoid $A\subset\mathbb N_0$, put
+\[
+ R_A=\mathbb C[t^a\mid a\in A]\subset B=\mathbb C[t].
+\]
+The strict closure of $R_A$ in $B$ is the ring
+\[
+ R_A^*=\{u\in B\mid u\otimes1=1\otimes u\text{ in } B\otimes_{R_A}B\}.
+\]
+Here the tensor product is algebraic. We use this fixed extension even when $A$ has infinitely many gaps.
+
+In other words, take 2 substitutions $t\to x$ and $t\to y$ in a commutative $\mathbb C$-algebra. If $x^a=y^a$ for every $a\in A$, must we have $u(x)=u(y)$? The tensor product allows us to test this in the universal ring where the given powers agree.
+
+For a numerical semigroup the criterion below is the monomial curve case of the Zariski-Lipman theorem, applied at the origin. Strict closedness in the normalization implies the Arf property by Zariski, and Lipman proved the converse over a field \cite{lipman}. See also Celikbas et al. \cite{ubiq}. We compute the closure itself, keeping the overring $\mathbb C[t]$ even when the normalization is smaller.
+
+\begin{prop}\label{strict}
+For every additive submonoid $A\subset\mathbb N_0$ we have $R_A^*=R_{\widehat A}$. In particular $R_A$ is strictly closed in $\mathbb C[t]$ precisely when $A$ satisfies the Arf condition.
+\end{prop}
+\begin{proof}
+With $x=t\otimes1$ and $y=1\otimes t$ we have
+\[
+ B\otimes_{R_A}B=\mathbb C[x,y]/(x^a-y^a\mid a\in A).
+\]
+Indeed the tensor product identifies the $2$ copies of each generator of $R_A$. The relations are homogeneous, so we can test the strict closure one degree at a time.
+
+In degree $d$ take the monomials $X_i=x^iy^{d-i}$ with $0\leq i\leq d$. Multiplying the generators of the ideal by monomials gives exactly the differences
+\[
+ X_{i+a}-X_i,\qquad a\in A,\quad 0\leq i\leq d-a.
+\]
+These span the degree $d$ part of the ideal. Taking $D=A-\{0\}$, we recognize for $a>0$ the edges of $\Gamma_d$. Along a path the differences telescope, so vertices in the same component give equal monomials in the quotient.
+
+Conversely, fix a component $C$ and consider the linear form
+\[
+ \sum_{i=0}^d c_iX_i\ \to \ \sum_{i\in C}c_i.
+\]
+It vanishes on each of our differences, since either both indices are in $C$ or neither is. Thus $X_i,X_j$ with $i\in C$ and $j\notin C$ stay distinct in the quotient.
+
+For $d>0$ the condition $t^d\in R_A^*$ is $X_d=X_0$, which means exactly $d\in\widehat A$. Constants belong to both rings. The last assertion follows from Proposition~\ref{arfclosure}.
+\end{proof}
+
+How does this computation enter algebraic geometry? Arf \cite{arf1948} studied the successive multiplicities of a branch of an algebraic curve. Take for instance the parametrization
+\[
+ u=t^3,\qquad v=t^4.
+\]
+At the origin the multiplicity is $3$. After one blowup the parametrization in the chart with coordinates $u,v/u$ becomes $(t^3,t)$. We now have a smooth branch, and the multiplicities, continued with $1$'s, are $3,1,1,\ldots$.
+
+Let us do the same computation with exponents. For the ring $\mathbb C[t^3,t^4]$ we have
+\[
+ A=\{0,3,4,6,7,\ldots\},\qquad A_3=\{0,1,3,4,\ldots\}.
+\]
+The second set contains $1$ but misses $1+1$. The Arf condition forces us to add $4+4-3=5$. This suffices, since cutting at any positive element now gives $\mathbb N_0$ after translation. The successive differences in
+\[
+ \widehat A=\{0,3,4,5,6,\ldots\}
+\]
+are now $3,1,1,\ldots$, the multiplicities just computed.
+
+For $A$ generated by $3,4$, here is the whole graph $\Gamma_5$, with the monomial $X_i$ under each vertex $i$. We have put arrows on the path from $0$ to $5$.
+\[
+ \begin{tikzpicture}[x=2cm,y=1cm]
+ \foreach \i/\j/\p in {0/3/x^3y^2,1/0/y^5,2/4/x^4y,3/1/xy^4,4/5/x^5,5/2/x^2y^3}{
+   \node (v\i) at (\i,0) {$\j$};
+   \node at (\i,-.57) {$\p$};
+ }
+ \draw[blue!70!black] (v0) to node[above] {$3$} (v1);
+ \draw[magenta!80!black,thick,->] (v1) to node[above] {$4$} (v2);
+ \draw[magenta!80!black,thick,->] (v2) to node[above] {$3$} (v3);
+ \draw[magenta!80!black,thick,->] (v3) to node[above] {$4$} (v4);
+ \draw[blue!70!black] (v4) to node[above] {$3$} (v5);
+ \end{tikzpicture}
+\]
+The arrows give $y^5=x^4y=xy^4=x^5$. In the middle we replace $x^3$ by $y^3$, moving from $4$ back to $1$.
+
+Can we make this test with matrices of finite size, simultaneously for all the exponents? We use the convention $U^0=1$.
+
+\begin{prop}\label{powers}
+A set $A\subset\mathbb N_0$ is an Arf submonoid if and only if there are complex matrices $U,V$ of the same finite size such that
+\[
+ A=\{d\geq0\mid U^d=V^d\}.
+\]
+The matrices can always be chosen to commute.
+\end{prop}
+\begin{proof}
+For any $U,V$ the set on the right contains $0$. Given $a,b,c$ in this set with $a,b\geq c$, we have
+\[
+ U^{a+b-c}=U^{a-c}V^b=U^{a-c}V^cV^{b-c}=U^aV^{b-c}=V^{a+b-c}.
+\]
+This proves the Arf condition, without assuming commutation.
+
+Conversely, for $A=\{0\}$ take $U=0,V=1$. Otherwise let $h=\gcd A$. All large multiples of $h$ belong to $A$. Indeed let $q$ be the least positive element of $A/h$. The residues of $A/h$ modulo $q$ form a subgroup of $\mathbb Z_q$, since they are closed under addition and the group is finite. This subgroup is the whole group since $\gcd(A/h)=1$. Add $q$ repeatedly to one representative in $A/h$ of each residue.
+
+Choose $M\geq1$ such that every multiple of $h$ greater than $M$ belongs to $A$. In the graded algebra of Proposition~\ref{strict} set all terms of degree greater than $M$ equal to zero. On the resulting finite dimensional space let $U_0,V_0$ be multiplication by $x,y$. For $d\leq M$ we have
+\[
+ U_0^d=V_0^d\quad\Longleftrightarrow\quad x^d=y^d
+ \quad\Longleftrightarrow\quad d\in A.
+\]
+Indeed we can test equality of multiplication operators on $1$, and the truncation leaves these degrees unchanged. The last equivalence follows from $A=\widehat A$.
+
+For $d>M$ both powers vanish. To retain the divisibility condition, take a primitive $h$-th root of unity $w$ and put
+\[
+ U=U_0\oplus1,\qquad V=V_0\oplus w.
+\]
+The scalar summands agree in degree $d$ exactly when $h\mid d$. This gives the required test in all degrees, and the matrices commute by construction.
+\end{proof}
+
+\section{Crossings from excursions}
+
+We prove the converse by constructing a permutation pairing for each distance left open by Lemma~\ref{twocuts}. The point is to make the same steps in 2 different orders, keeping the order of all visits to any 2 heights joined in the graph.
+
+Take for instance $D$ to consist of the positive even integers, and $d=3$. The components of $\Gamma_3$ are $\{0,2\}$ and $\{1,3\}$. Draw the segment from $0$ to $4$, so that its $4$ edges have heights $0,1,2,3$, and give the edges of even and odd height different colors.
+
+Starting at $2$, make $4$ excursions of radii $1,2,2,1$, alternating sides and returning to $2$ each time. Start to the right for $e$ and to the left for $f$. Here are the positions as time goes by, with solid steps at even heights and dashed steps at odd heights.
+\[
+ \begin{tikzpicture}[x=.43cm,y=.53cm]
+ \foreach \a/\b in {0/e,16/f}{
+  \begin{scope}[xshift=\a*0.43cm]
+  \node at (-2,2) {$\b$};
+  \foreach \h in {0,2,4}{
+   \node[left] at (0,\h) {$\h$};
+   \draw[thin,gray,dotted] (0,\h) to (12,\h);
+  }
+  \end{scope}
+ }
+ \draw[blue!70!black,very thick] (0,2) to (1,3) to (2,2)
+ (3,1) to (4,0) to (5,1) (6,2) to (7,3) (9,3) to (10,2);
+ \draw[magenta!80!black,very thick,dashed] (2,2) to (3,1)
+ (5,1) to (6,2) (7,3) to (8,4) to (9,3) (10,2) to (11,1) to (12,2);
+ \draw[magenta!80!black,very thick,dashed] (16,2) to (17,1) to (18,2)
+ (19,3) to (20,4) to (21,3) (22,2) to (23,1) (25,1) to (26,2);
+ \draw[blue!70!black,very thick] (18,2) to (19,3)
+ (21,3) to (22,2) (23,1) to (24,0) to (25,1) (26,2) to (27,3) to (28,2);
+ \foreach \a/\b in {1/3,4/0,8/4,11/1,17/1,20/4,24/0,27/3}{
+   \fill (\a,\b) circle (1.25pt);
+ }
+ \end{tikzpicture}
+\]
+Reading each color separately gives the following lists on both walks, with the sign written above the height,
+\[
+ \begin{array}{|c|cccccc|}\hline
+ \text{even}&\overset{+}{2}&\overset{-}{2}&\overset{-}{0}&\overset{+}{0}&\overset{+}{2}&\overset{-}{2}\\ \hline
+ \text{odd}&\overset{-}{1}&\overset{+}{1}&\overset{+}{3}&\overset{-}{3}&\overset{-}{1}&\overset{+}{1}\\ \hline
+ \end{array}
+\]
+We can therefore match in order within each color. The visits to $0$ and $3$ have changed order, as desired.
+
+\begin{lem}\label{excursion}
+On $2m$ alternately colored edges, $m\geq1$, there are $2$ closed walks from the midpoint with the following properties.
+\begin{enumerate}
+\item Reading the oriented steps of either color alone gives the same list on both walks.
+\item All visits to the first edge precede all visits to the last edge on one walk, with the reverse order on the other. Both edges are visited.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Make $2m$ excursions, each going straight from the midpoint to a distance $a_j$ and straight back, with
+\[
+ a_j=\min(j,2m+1-j),\qquad 1\leq j\leq 2m.
+\]
+Alternate the sides, starting to the right for $e$ and to the left for $f$. Only the 2 middle excursions reach the extreme edges, which proves the second assertion.
+
+Keep the color of the first edge to the right of the midpoint. For $1\leq j<2m$ compare excursion $j$ of $e$ with excursion $j+1$ of $f$. They are on the same side and coincide at $j=m$. Otherwise the longer one has one extra edge, at distance $j+1$ for $j<m$ and $2m+1-j$ for $j>m$.
+
+For odd $j$ we are on the right, retaining the odd distances, and this extra distance is even. For even $j$ we are on the left, retaining the even distances, and it is odd. The extra edge disappears in both directions. The first excursion of $f$ and the last of $e$ go one step left and back, so they too disappear. Interchange $e,f$ for the other color.
+\end{proof}
+
+In the general case the components of $\Gamma_d$ need not alternate along the line. It suffices to group consecutive edges of the same color before making the excursions. For instance, take $D=3\mathbb N$, $d=5$. Color the multiples of $3$ blue and the other heights magenta. Compressing each run to a single edge gives the following $4$ runs,
+\[
+  \underbrace{\textcolor{blue!70!black}{0}}_{1}\quad
+  \underbrace{\textcolor{magenta!80!black}{1\quad2}}_{2}\quad
+  \underbrace{\textcolor{blue!70!black}{3}}_{1}\quad
+  \underbrace{\textcolor{magenta!80!black}{4\quad5}}_{2}.
+\]
+The numbers below give the lengths to restore after constructing the walks.
+
+\begin{prop}\label{everydistance}
+For every $d\geq1$ outside $\widehat A$ there is a permutation pairing with a crossing at distance $d$, matching equal signs on the $2$ walks and having no crossing at distance zero or at a distance in $D$.
+\end{prop}
+\begin{proof}
+Color the vertices of $\Gamma_d$ with 2 colors, constant on components, with different colors at $0,d$. Use these colors on the edges of the segment from $0$ to $d+1$, indexed by their lower endpoints. Replace each maximal run of one color by a single edge. Since the extreme colors differ we get an even number $2m$ of edges, colored alternately.
+
+Apply Lemma~\ref{excursion}, then replace each step by the straight traversal of its run in the indicated direction. This substitutes the same list of oriented steps of one color for each occurrence of the same oriented edge. Thus the lists still agree separately for each color.
+
+Match corresponding steps in these lists. Matched steps have equal heights and signs. An inversion must involve different colors, hence different heights. Their distance cannot belong to $D$, since otherwise these heights would be joined in $\Gamma_d$ and have the same color.
+
+In particular the visits to the edge of height $0$ and those to the edge of height $d$ have changed order. This gives the desired crossing. Finally translate both walks to start at $0$, which leaves all distances unchanged.
+\end{proof}
+
+We can now settle the question of generation on the line. Recall that in the circular reading of a permutation pairing the second walk is reversed and its signs are changed.
+
+\begin{thm}\label{arfline}
+A category in rows $5,6,7$ is generated by its permutation pairings precisely when $A=D\cup\{0\}$ satisfies the Arf condition. In general its permutation pairings generate the category in the same row with positive forbidden set $\widehat A-\{0\}$.
+\end{thm}
+\begin{proof}
+We already have the inclusion in this last category. By Proposition~\ref{everydistance} we have every required positive crossing distance. It remains to check the data at a single height.
+
+For rows $5,6$ use the following circular words, with a bar indicating the cut between $e$ and $f^*$,
+\[
+ \begin{array}{|c|cc|cc|}\hline
+ 5&a&b&a&b\\ \hline
+ &+&-&+&-\\ \hline
+ \end{array}
+ \qquad\qquad
+ \begin{array}{|c|ccc|ccc|}\hline
+ 6&a&b&c&a&b&c\\ \hline
+ &+&-&+&-&+&-\\ \hline
+ \end{array}
+\]
+where equal letters are paired. Each pair straddles the cut, so these are permutation pairings. All heights are $0$. In row $5$ we get both the crossing at distance $0$ and the possibility of matching equal signs in the circular reading. In row $6$ we get the crossing at distance $0$ with opposite signs on each pair. In row $7$ this distance is forbidden.
+
+The ordinary duality pairs already give the match of opposite signs at equal heights. All sums are zero. Thus we have recovered all the data of the stated row, and Theorem~\ref{list} gives equality. The criterion follows from Proposition~\ref{arfclosure}.
+\end{proof}
+
+Thus the categories on the line generated by permutation pairings are exactly those for which $R_A$ is strictly closed in $\mathbb C[t]$. In terms of the matrices in Proposition~\ref{powers}, the forbidden positive distances can be prescribed by $U^d=V^d$. The choice at distance zero must still be made separately in the neutral case.
+
+\section{Periodic spheres}
+
+We now turn to rows $1$-$4$ of the table in Section 3. Here $m\geq1$ and the vertices are the residues of the heights modulo $m$. Strings at distinct vertices can always cross. In row $3$ the visits to any one vertex must be matched in order.
+
+Let us construct a relation changing the signs and working even in row $3$. Take the $2$ walks
+\[
+ e=+^m-^m,\qquad f=-^m+^m,
+\]
+where the powers indicate repetitions. Each walk visits every vertex twice. Match the first visits to one another and the second visits to one another.
+
+For instance at $m=3$ we obtain the following table, using the same letter for the $2$ ends of a string,
+\[
+ \begin{array}{|c|ccc|ccc|}\hline
+ e&a^+&b^+&c^+&d^-&e^-&f^-\\
+ \text{height}&0&1&2&2&1&0\\ \hline
+ f&c^-&b^-&a^-&f^+&e^+&d^+\\
+ \text{height}&-1&-2&-3&-3&-2&-1\\ \hline
+ \end{array}
+\]
+and so the corresponding equation is
+\[
+ z_a z_b z_c z_d^*z_e^*z_f^*
+ =z_c^*z_b^*z_a^*z_f z_e z_d.
+\]
+We have reversed each block of $3$ letters separately. In particular $a,d$ are still in this order on the second row, and likewise for $b,e$ and $c,f$. On string $a$, for instance, the two heights are $0,-3$. In fact we have
+\[
+ h_r-h'_{\sigma(r)}=3,\qquad f_{\sigma(r)}=-e_r,\qquad s(e)-s(f)=0.
+\]
+Thus every sign changes but the total sum stays fixed. To prescribe a finite $k$ we will use a second equation.
+
+\begin{lem}\label{periodwalks}
+In each of rows $1,2,3$ we have permutation pairings realizing the distance $m$ in $L$, and, for $k<\infty$, the total sum $k$.
+\end{lem}
+\begin{proof}
+For the first assertion use the walks above. At the vertex $r$, with $0\leq r<m$, the visits have height $r$ on $e$ and $r-m$ on $f$. Matched steps have opposite signs on the walks, hence equal signs on the circle. Their height difference is $m$, the total sum is zero and there is no crossing at a single vertex.
+
+For the second assertion write $k=2mq$ and take
+\[
+ e=+^{mq},\qquad f=-^{mq}.
+\]
+Match the $q$ visits to each vertex in order. At $r$ the heights of corresponding visits are
+\[
+ r+jm,\qquad r-(j+1)m,\qquad 0\leq j<q.
+\]
+Their differences $(2j+1)m$ are odd multiples of $m$. Passing to the circle translates the second list by $k$, preserving this property. All $2mq$ signs on the circle are positive, as required.
+\end{proof}
+
+To distinguish the $3$ rows we use the $2$ equations from the end of Section 5,
+\[
+ z_a z_b^*=z_b z_a^*,\qquad
+ z_a z_b^*z_c=z_c z_b^*z_a.
+\]
+All steps are at height zero. The first equation pairs equal signs on the circle and gives $0\in L$. The second pairs opposite signs and gives $0\in X$.
+
+\begin{thm}\label{periodgen}
+Every category in rows $1$-$4$ is generated by at most $3$ permutation pairings. In rows $1,2,3$ take those of Lemma~\ref{periodwalks}, adding the sign-changing flip in row $1$ and the alternating reversal in row $2$. In row $4$ take the transposition of the first and last letters on $+^{m+1}$.
+\end{thm}
+\begin{proof}
+The proposed generators belong to the prescribed category. Thus for the category they generate the sets $K,L,X$ and the group of total sums can only be smaller. We use Theorem~\ref{list} to show that they are the same.
+
+In row $1$ we have $0,m\in L\subset m\mathbb Z$. The occurrence of $0$ forces rule $O$, and then $L$ is a subgroup containing $m$. Thus $L=m\mathbb Z$.
+
+In rows $2,3$ we have $m\in L\subset m+2m\mathbb Z$. Since $L$ contains $m$ and omits $0$, we must have rule $T$. The least positive element of $L$ is $m$, giving the period. The alternating reversal gives $0\in X$ in row $2$, while row $3$ forbids this crossing. In all $3$ cases Lemma~\ref{periodwalks} gives the required group of sums when $k$ is finite, and all sums vanish when $k=\infty$.
+
+In row $4$ the transposition gives $m\in K\subset m\mathbb Z$, and $L$ is empty. Thus we have rule $U$ with period $m$.
+\end{proof}
+
+In particular the entire system of row $4$ follows from the holomorphic equation
+\[
+ z_i W z_j=z_j W z_i,\qquad W=z_{i_1}\ldots z_{i_{m-1}}.
+\]
+We recover commutation at $m=1$ by taking $W=1$, and half-commutation at $m=2$ by taking $W=z_a$. The passage to equations with adjoints follows from Theorem~\ref{bridge}.
+
+This also proves the converse announced in Section 1. In either block exchange $Z_I Z_J=Z_J Z_I$ or $Z_I Z_J^*=Z_J^* Z_I$, each letter keeps its sign and moves in height by a multiple of $m$ when the blocks have length $m$. Both relations belong to row $4$, hence follow from the end exchange. Thus $S^{N-1}_{\mathbb C,(m)}$ is exactly the sphere of \cite{bb}.
+
+\section{Separation by diagonal tori}
+
+A category gives a list of equations in every dimension. Can further equations hold simply because we have only $N$ coordinates? For $N\geq3$ we will settle this question by using $3$ indices. The first records the total sum, the second tests one string and the third allows us to test a crossing.
+
+We use a small version of the diagonal groups in \cite{iso,lie}. The starting point is that for arbitrary group elements $g_1,\ldots,g_N$ the coordinates $z_i=g_i/\sqrt N$ satisfy both sphere equations in the full group $C^*$-algebra.
+
+\begin{defn}\label{testtorus}
+Take the integers as vertices for $m=0$ and the residues modulo $m$ for $m>0$. At each vertex $r$ take $2$ generators $a_r,b_r$. In rule $O$ make them involutions. In all rules make them commute if $0\in X$.
+
+Take the free product over the vertices and impose commutation between the groups at distinct vertices $r,s$ with $s-r\in X$. For residues this test uses any integer representatives. Denote the resulting group by $\Gamma$.
+\end{defn}
+
+Compare a period $m=3$ with the line for $D=2\mathbb N$. Here are the graphs, restricting the second one to the heights from $0$ to $4$. An edge means that the groups at its ends commute.
+\[
+ \begin{tikzpicture}[x=1.2cm,y=1cm]
+ \foreach \x/\y/\a in {0/0/0,2/0/1,1/1.32/2}{
+   \node[draw=blue!70!black,circle,inner sep=2.3pt] (a\a) at (\x,\y) {$\a$};
+ }
+ \draw[blue!70!black,thick] (a0) to (a1) to (a2) to (a0);
+ \foreach \x/\y/\a in {5/1.32/0,6.6/1.32/2,8.2/1.32/4,5.8/0/1,7.4/0/3}{
+   \node[draw=magenta!80!black,circle,inner sep=2.3pt] (b\a) at (\x,\y) {$\a$};
+ }
+ \foreach \a in {0,2,4}\foreach \b in {1,3}
+   \draw[magenta!80!black,thick] (b\a) to (b\b);
+ \node at (1,-.68) {$m=3$};
+ \node at (6.6,-.68) {$D=2\mathbb N$};
+ \end{tikzpicture}
+\]
+On the right all odd distances are permitted. Every even vertex is therefore joined to every odd vertex. In particular $a_0$ commutes with $b_3$ but need not commute with $b_2$. This is the graph of allowed crossings, whereas the edges of $\Gamma_d$ in Section 4 recorded forbidden ones.
+
+For $m>0$ extend the indexing periodically, except in rule $T$, where we put
+\[
+ a_{r+m}=a_r^{-1},\qquad b_{r+m}=b_r^{-1}.
+\]
+The shift of indices by $1$ preserves the defining relations, as does its inverse. In rule $T$ we invert individual generators on passing through a period, keeping the order of the letters.
+
+Adjoin an element $t$ of order $k$, possibly infinite, with
+\[
+ ta_rt^{-1}=a_{r+1},\qquad tb_rt^{-1}=b_{r+1}.
+\]
+This gives a semidirect product since for finite $k$ the shift repeated $2m$ times is the identity and $2m\mid k$. For $N\geq3$ use the coordinates
+\[
+ z_i=\frac{c_{0i}t}{\sqrt N},\qquad
+ c_{r1}=1,\quad c_{r2}=a_r,\quad c_{r3}=b_r,\quad c_{ri}=1\quad(i>3).
+\]
+For example, the products $Nz_2z_1^*=a_0$ and $Nz_3^*z_1=b_{-1}^{-1}$ show how the order of a coordinate and an adjoint determines the height.
+
+In particular the commutation of $z_2 z_1^*$ with $z_3^* z_1$ becomes the test
+\[
+ a_0 b_{-1}^{-1}=b_{-1}^{-1}a_0.
+\]
+On the line this holds precisely when $1\notin D$. To see the necessity, kill all generators at other vertices and keep just these $2$ generators. Without an edge they generate a free product, even in the involutive case.
+
+\begin{lem}\label{torustest}
+For each of the $7$ rows the above elements satisfy a monomial relation for all indices precisely when its permutation pairing belongs to the row.
+\end{lem}
+\begin{proof}
+Cancel the common normalization and multiply on the right by the inverse of the second word. We obtain the circular word $w=ef^*$ with the same index at both ends of each string. Moving the shifts to the right, the test becomes
+\[
+ c_{h_1i_1}^{w_1}\ldots c_{h_li_l}^{w_l}t^{s(w)}=1,
+\]
+where $l$ is the length of $w$ and the signs are read as $1,-1$. Indeed the $2$ rules for continuing from a current level $r$ are
+\[
+ t^r(c_{0i}t)=c_{ri}t^{r+1},\qquad
+ t^r(c_{0i}t)^{-1}=c_{r-1,i}^{-1}t^{r-1}.
+\]
+In each case the generator is taken at the lower endpoint of the step.
+
+First give every string the label $1$. This leaves $t^{s(w)}=1$, the total sum test.
+
+Next label a single string by $2$, keeping all other labels equal to $1$. Its ends must use the same vertex, since we can send all other vertex groups to $1$ in $\Gamma$. In rule $O$ this suffices. In rules $U,T$ the exponents must cancel. In particular in rule $T$ an odd number of periods between the ends reverses one exponent. These are precisely the tests $K,L$.
+
+Finally label $2$ crossing strings by $2,3$ and all others by $1$. Since the ends of each string already cancel in pairs, the order at a crossing gives a commutator
+\[
+ uvu^{-1}v^{-1},\qquad u=a_r^{\pm1},\quad v=b_s^{\pm1}.
+\]
+At distinct vertices with $s-r\notin X$ the $2$ vertex groups generate their free product, as seen by sending all other factors to $1$. At a single vertex with $0\notin X$ the $2$ generators are free. In either case the commutator is nontrivial. Thus every crossing passes the test $X$.
+
+Conversely, suppose all the tests hold. Choose a pair of shortest span in the linear reading of the word. Each intervening letter belongs to a string crossing this pair, since a pair entirely inside would have shorter span. Thus the intervening factors commute with the ends and the pair cancels. Repeat with the remaining letters, retaining their original heights. The final shift is trivial by the total sum test.
+\end{proof}
+
+We have used just $3$ tests, changing at most $2$ labels in the all-$1$ labeling,
+\[
+ \begin{array}{|l|c|c|}\hline
+ \text{exceptional labels}&\text{element to test}&\text{condition}\\ \hline
+ \text{none}&t^{s(w)}&k\mid s(w)\\ \hline
+ 2\text{ on one string}&a_r^{\epsilon}a_s^{\eta}&K,L\\ \hline
+ 2,3\text{ on a crossing}&[a_r^{\epsilon},b_s^{\eta}]&X\\ \hline
+ \end{array}
+\]
+where $\epsilon,\eta$ are the signs at the visits being tested and the integer indices include the inversion convention in rule $T$. 
+
+Consider now the categories generated by permutation pairings.
+
+\begin{thm}\label{standardtorus}
+For $N\geq3$ the standard monomial parametrization of each such sphere consists of all the permutation pairings of its category. In particular distinct categories of this type give distinct spheres, with inclusion reversed.
+\end{thm}
+\begin{proof}
+Every permutation pairing in the category gives a relation by Theorem~\ref{bridge}. The elements of Lemma~\ref{torustest} give a representation of the sphere algebra in which every other proposed relation fails for some choice of indices. Thus we have the full list. Inclusion of these lists is equivalent to inclusion of the categories they generate, and imposing more equations gives a smaller sphere.
+\end{proof}
+
+What if the sphere is given initially by sums? We can use the same group to detect every pairing in the category, including those which do not come from permutations.
+
+\begin{prop}\label{allpairs}
+At $N\geq3$, for the sphere $S_{\mathcal C}$ of any category of colored pairings, $K_\pi=1$ holds precisely for $\pi\in\mathcal C$. In particular $S_{\mathcal C}$ is monomial if and only if $\mathcal C$ is generated by its permutation pairings.
+\end{prop}
+\begin{proof}
+Use the group elements of Lemma~\ref{torustest} for the row of $\mathcal C$. For an arbitrary pairing $\pi$ with $l$ strings the contraction is
+\[
+ K_\pi=N^{-l}\sum_{J:\delta_\pi(J)=1} U_J,
+\]
+where the $U_J$ are the unitary words read around the circle. For $\pi\in\mathcal C$ the cancellation argument works with any cut, so every $U_J=1$. Thus we have a representation of $C(S_{\mathcal C})$.
+
+Conversely, if $K_\pi=1$, we obtain
+\[
+ N^{-l}\sum_{J:\delta_\pi(J)=1}(1-U_J)^*(1-U_J)=2-K_\pi-K_\pi^*=0.
+\]
+By positivity each $U_J=1$. The tests with at most $2$ marked strings now give $\pi\in\mathcal C$.
+
+If $S_{\mathcal C}$ is monomial, Theorem~\ref{bridge} identifies it with the sphere of the category generated by its monomial relations. By the first assertion the categories agree. The converse follows from the same theorem.
+\end{proof}
+
+For instance take row $7$ with the $2$ positive forbidden sets
+\[
+ D=\{3,4,6,7,8,\ldots\},\qquad D'=\{3,4,5,6,7,\ldots\}.
+\]
+The first is generated additively by $3,4$, and adjoining $0$ and taking the Arf closure gives $D'\cup\{0\}$. By Theorem~\ref{arfline} the $2$ spheres have the same monomial relations. Yet the first category has a pairing with a crossing at distance $5$, by Theorem~\ref{list}. Its contraction holds only on the first sphere, which is therefore strictly smaller.
+
+The use of $3$ indices has a precise explanation. With only $2$ coordinates we always have
+\[
+ z_a z_b^* z_c=z_c z_b^*z_a.
+\]
+Indeed for $a\ne c$ and $b=a$ the equation reads
+\[
+ (1-z_c z_c^*)z_c=z_c(1-z_c^*z_c).
+\]
+The case $b=c$ follows by interchanging $a,c$.
+
+\begin{prop}\label{smalltorus}
+At $N=2$ we must allow crossings at distance zero in all rows. This identifies row $3$ with row $2$, and row $7$ with row $6$, with the other parameters unchanged. There are no further identifications. At $N=1$ only $k$ remains.
+\end{prop}
+\begin{proof}
+The alternating reversal adds a crossing at distance zero without changing the pair or sum tests. Adjoining it to row $3$ or $7$ gives a category contained in row $2$ or $6$ respectively, with the same parameters as this larger category. Theorem~\ref{list} gives equality.
+
+In the torus test keep only $1,a_r$ at each vertex. To test a crossing between distinct vertices give both strings the label $2$. If the vertices are not joined, their generators still do not commute. The other tests use only one marked string or none. This proves there are no further identifications.
+
+For $N=1$ the coordinate is a unitary and a relation imposes just $z_1^{s(e)-s(f)}=1$. Thus we get $\mathbb Z_k$ for finite $k$, and $\mathbb T$ otherwise.
+\end{proof}
+
+At $N=2$ the same rows also give equal quantum groups. Indeed, match the odd positions of $+-+-+-$ to the even ones in all $6$ ways. The signed sum of the pairing vectors from Section 11 vanishes, since its coefficients are
+\[
+ \det(\delta_{i_{2a-1},i_{2b}})_{a,b=1}^3=0.
+\]
+The matrix factors through $\mathbb C^2$. The sole crossing pairing $abcabc$ is thus in the span of the $5$ noncrossing ones. Adjoining it changes no intertwiner space. In particular $O_2^*=O_2^+$ and $U_2^\times=U_2^+$ in the notation of Section 11.
+
+\section{Classification and examples}
+
+We can now read the classification in terms of the scalar solutions $S_{class}$.
+
+\begin{thm}\label{main}
+For $N\geq3$ every complex monomial sphere $S$ occurs exactly once in the following table, using the rows of Section $3$,
+\[
+ \begin{array}{|c|c|c|}\hline
+ S_{class}&\text{rows}&\text{full relations}\\ \hline
+ S^{N-1}_{\mathbb C}&4,6,7&\text{Theorem A}\\ \hline
+ \mathbb Z_k S^{N-1}_{\mathbb R}&1,2,3,5&\text{Theorem B}\\ \hline
+ \end{array}
+\]
+where $D\cup\{0\}$ must satisfy the Arf condition in rows $5,6,7$. In each row $\mathcal P(S)$ consists of precisely the permutation pairings of that category.
+\end{thm}
+\begin{proof}
+Take the category generated by the defining permutation pairings. Theorem~\ref{bridge} identifies its sphere with $S$ and Theorem~\ref{list} locates the category in the table. Theorems~\ref{arfline} and~\ref{periodgen} select precisely the stated parameters. Theorem~\ref{standardtorus} gives both the full list and uniqueness.
+
+Rows $4,6,7$ are neutral. In rows $1,2,3,5$ we have a permutation changing a sign, by the sign-changing flip or Lemma~\ref{periodwalks}. The differences of total sums generate exactly $k\mathbb Z$. Proposition~\ref{classical} gives the stated classical parts. Reading the tests on $ef^*$ as at the end of Section 3 gives Theorems A and B.
+\end{proof}
+
+Intersections correspond to imposing both lists of equations.
+
+\begin{prop}
+At $N\geq3$ we have
+\[
+ \begin{aligned}
+ S^{N-1}_{\mathbb C,(p)}\cap S^{N-1}_{\mathbb C,(q)}&=S^{N-1}_{\mathbb C,(\gcd(p,q))},\\
+ S^{N-1}_{\mathbb C,(p)}\cap S^{N-1}_{\mathbb C,[F]}&=S^{N-1}_{\mathbb C,(p)},\\
+ S^{N-1}_{\mathbb C,[F]}\cap S^{N-1}_{\mathbb C,[G]}&=S^{N-1}_{\mathbb C,[F\cap G]}
+ \end{aligned}
+\]
+for the neutral spheres in standard form.
+\end{prop}
+\begin{proof}
+In the first case the group of differences on pairs is generated by $p\mathbb Z$ and $q\mathbb Z$, giving $\gcd(p,q)\mathbb Z$. In the second case every exact match of heights is a match modulo $p$.
+
+For the last equality a distance is permitted on at least one of the $2$ lists precisely when it lies outside $F\cap G$. This intersection is admissible, since after adjoining $0$ we have the intersection of $2$ Arf monoids. Thus the corresponding category contains both lists and every permitted distance is realized. Theorem~\ref{list} gives equality.
+\end{proof}
+
+Since $h_r=r-1+(e_r-1)/2\ (2)$, neutral triples at period $2$ preserve parity. They are generated by swaps at distance $2$, separately on odd and even positions. This gives another proof that $S^{N-1}_{\mathbb C,(2)}=S^{N-1}_{\mathbb C,*}$.
+
+\begin{prop}\label{alternating}
+The sphere $S^{N-1}_{\mathbb C,\times}$ given by $z_i z_j^*z_k=z_k z_j^*z_i$ is $S^{N-1}_{\mathbb C,[\mathbb N]}$. For $N\geq3$ we have strict inclusions
+\[
+ S^{N-1}_{\mathbb C,(1)}\subset S^{N-1}_{\mathbb C,(2)}\subset S^{N-1}_{\mathbb C,[\emptyset]}\subset S^{N-1}_{\mathbb C,[\mathbb N]}
+ \subset S^{N-1}_{\mathbb C,[\mathbb N_0]}
+\]
+with $S^{N-1}_{\mathbb C,[\mathbb N_0]}=S^{N-1}_{\mathbb C,+}$.
+\end{prop}
+\begin{proof}
+The alternating reversal gives the pairing $abcabc$ at a single height, generating row $6$ with all positive distances forbidden. With all distances forbidden only the identity permutation remains. The other inclusions follow from the height and crossing tests. Strictness follows from Theorem~\ref{main}.
+\end{proof}
+
+For a concrete difference between the $2$ middle line spheres interchange the excursions $+-$ and $-+$. On the walks $+- -+$ and $-++-$ we get
+\[
+ z_i z_j^* z_k^* z_l=z_k^*z_l z_i z_j^*.
+\]
+The crossed heights are $0,-1$. Thus this relation holds on $S^{N-1}_{\mathbb C,[\emptyset]}$ and fails on $S^{N-1}_{\mathbb C,[\mathbb N]}$ for $N\geq3$. In the latter torus model take $(i,j,k,l)=(2,1,3,1)$. After multiplying by $N^2$ we would need $a_0 b_{-1}^{-1}=b_{-1}^{-1}a_0$, whereas the generators belong to distinct free factors.
+
+In particular the families $(z_i z_j^*)$ and $(z_k^* z_l)$ can each be commutative without commuting with each other. Indeed the alternating reversal allows separate permutations of the odd and even positions in an alternating word.
+
+At $k=2$ only $m=1$ is available in rows $1$-$3$. The single-letter equation $z_i=z_i^*$ occurs in all $3$ rows, so we may use real coordinates. Since $(-1)^{h_r}e_r=(-1)^{r-1}$, rule $T$ preserves parity. Row $3$ in addition forbids every crossing. Row $1$ allows arbitrary permutations. This recovers the real classification including its maximal permutation groups.
+
+Let us count a relation for all choices of the indices as one equation. We can then decide which spheres admit finite presentations by such equations.
+
+\begin{thm}
+For $N\geq3$ all periodic monomial spheres admit finite monomial presentations. A line sphere admits such a presentation precisely when $\mathbb N-D$ is finite. For each permitted positive distance $d$ one relation of degree at most $(d+1)^2$ suffices, together with the prescriptions at distance zero.
+\end{thm}
+\begin{proof}
+The periodic assertion follows from Theorem~\ref{periodgen}. In Proposition~\ref{everydistance} a segment of $d+1$ edges is compressed to $2m$ edges. Each side receives $m$ excursions, each traversing a given edge at most twice. Thus the length of either walk is at most
+\[
+ 2m(d+1)\leq(d+1)^2.
+\]
+The construction in Theorem~\ref{arfline} now gives the claimed presentation.
+
+Conversely, in any finite list of valid relations the crossing distances are bounded, say by $b$. Adjoin all integers greater than $b$ to $D$. This preserves the Arf condition since $x+y-z\geq\max(x,y)$ for $x,y\geq z$. The new sphere still satisfies the list, but is strictly larger if we have removed a permitted distance. This proves necessity.
+\end{proof}
+
+For instance, forbidding the positive even distances gives a sphere which cannot be defined by finitely many monomial relations. The first permitted distances are $1,3,5$, and the walks in Section 5 give explicit equations at each of them.
+
+For a line sphere with only finitely many allowed distances we can be more economical. For instance, let the permitted distances be $1,3$ with zero forbidden. We need an equation exhibiting distance $3$, and this very equation will also allow distance $1$. Indeed if $1$ were forbidden, additivity would forbid every positive distance. This observation leads to a general way of identifying the sphere.
+
+Suppose we are given the equations. For each triple $(e,\sigma,f)$ record the total difference, the differences on strings and the distances at crossings,
+\[
+ t=s(e)-s(f),\qquad \delta_r=h_r-h'_{\sigma(r)},\qquad
+ d_{rs}=|h_r-h_s|\quad(r<s,\ \sigma(r)>\sigma(s)).
+\]
+Since each $t$ is even we can put
+\[
+ m=\gcd\big(\{|t|/2\}\cup\{|\delta_r|\}\big),\qquad k=\gcd\{|t|\},
+\]
+using all triples, with $\gcd\emptyset=0$. Replace $k=0$ by $k=\infty$. Write $M$ for the set of strictly positive $d_{rs}$ on the list.
+
+\begin{thm}\label{read}
+For $N\geq3$ use $m,k$ above and the following rules to read off the standard system.
+\begin{enumerate}
+\item For $m>0$ take row $4$ for a neutral list.
+\item For $m>0$ and a list changing a sign, test $f_{\sigma(r)}=(-1)^{\delta_r/m} e_r$ on every string. Failure gives row $1$. Success gives row $2$ if any $d_{rs}$ is divisible by $m$, and row $3$ otherwise.
+\item For $m=0$ take row $5$ for a list changing a sign. For a neutral list take row $6$ if any $d_{rs}=0$ and row $7$ otherwise. In all $3$ cases $D=\mathbb N-M$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+In the generated category $\mathcal C$ the sums form $k\mathbb Z$. Indeed rotation and contraction preserve sums, juxtaposition adds them and the adjoint changes their signs.
+
+If $m>0$ the proposed row contains the list by direct substitution. Thus every pair in $\mathcal C$ has height difference divisible by $m$. The category cannot be on the line since some $t$ or $\delta_r$ is nonzero. Its period $n$ divides $m$, since $n$ divides every $\delta_r$ and $2n$ divides every $t$. Conversely $n$ occurs as the distance on some pair of $\mathcal C$ by Theorem~\ref{list}. Thus $m\mid n$ and the period is $m$.
+
+For a neutral list we are contained in row $4$, so equality follows. Otherwise the failure of the sign test forces rule $O$, and success puts the generated category inside rule $T$ at period $m$. A crossing at a multiple of $m$ then forces row $2$. In its absence the list lies in row $3$.
+
+At $m=0$ all steps are matched at equal heights. We can use a line category with the indicated sign and distance-zero tests and all positive distances permitted. The generated category is contained in it, hence has the asserted row by the sign and crossing data.
+
+We claim that the missing positive distances are already closed under the Arf operation, after adjoining zero. For $d\in M$ choose a crossing at distance $d$ and mark $0,\ldots,d$ as in Lemma~\ref{twocuts}. The end marks differ. Two heights with different marks give a crossing in the very same equation.
+
+Now take $x,y,z\in\mathbb N_0-M$ with $x,y\geq z$. If $d=x+y-z$ belonged to $M$, all marks along
+\[
+ 0\ \to\ x\ \to\ x-z\ \to\ d
+\]
+would agree, a contradiction. Thus $\mathbb N_0-M$ is Arf. In particular the proposed $D$ is additive, so the corresponding row exists and contains the list. Every distance in $M$ occurs already on the list. This proves equality.
+\end{proof}
+
+A crossing at distance $d$ even forces a crossing at each divisor $b$ of $d$ in the same equation. Just read the marks at $0,b,2b,\ldots,d$. For instance $M=\{5\}$ is impossible. Looking at the mark at $2$ shows that distance $5$ also forces either $2$ or $3$.
+
+For example, the $2$ walks displayed in Section 5 give $M=\{1,3\}$, with no crossing at distance zero. Their single monomial relation gives the neutral line sphere allowing exactly $1,3$ as crossing distances. For the $2$ holomorphic transpositions at distances $4$ and $7$ we get $m=\gcd(4,7)=1$, hence the classical complex sphere.
+
+Let us also work out an example with changes of signs. Consider the single equation
+\[
+ z_a z_b z_c z_d=z_b^*z_a^*z_d^*z_c^*.
+\]
+Here $t=8$. We arrange the heights in the order of the letters on the left,
+\[
+ \begin{array}{|c|rrrr|}\hline
+ &a&b&c&d\\ \hline
+ h_r&0&1&2&3\\
+ h'_{\sigma(r)}&-2&-1&-4&-3\\ \hline
+ \delta_r&2&2&6&6\\ \hline
+ \end{array}
+\]
+so $m=\gcd(4,2,6)=2$ and $k=8$. All quotients $\delta_r/m$ are odd, in agreement with the $4$ sign changes. The only crossings are those of $a,b$ and $c,d$, both at distance $1$. We therefore have row $3$ with classical part $\mathbb Z_8 S^{N-1}_{\mathbb R}$.
+
+Adding $z_i z_j^*z_l=z_l z_j^*z_i$ introduces a crossing at distance zero and gives row $2$. Adding $z_i z_j^*=z_j z_i^*$ instead changes a sign at height difference zero and gives row $1$. The period and classical part stay the same in all $3$ cases.
+
+There is a useful consequence for finite presentations. As before, one equation is understood to hold for all choices of its indices.
+
+\begin{cor}\label{single}
+For $N\geq3$ any sphere defined by finitely many monomial equations can be defined by a single monomial equation.
+\end{cor}
+\begin{proof}
+Use the generators of Theorem~\ref{periodgen} in the periodic case and the finite list constructed above on the line. At most one equation has $t\ne0$, namely the one realizing $k$ in Lemma~\ref{periodwalks}. Place it last if present.
+
+Concatenate the left sides in this order and do the same on the right, using independent indices for different blocks. At the start of each block the heights on both sides agree, so the differences $\delta_r$ are unchanged. There are no crossings between blocks and the total difference is unchanged from the last block. Thus all the tests of Theorem~\ref{read} give the same answer. For the empty list use the identity equation.
+\end{proof}
+
+For instance, take row $2$ with $m=1$ and $k=4$. Concatenating the change of signs, the alternating reversal and the equation realizing $k$ gives
+\[
+ (z_a z_b^*)(z_c z_d^*z_e)(z_f z_g)
+ =(z_a^*z_b)(z_e z_d^*z_c)(z_f^*z_g^*).
+\]
+The parentheses show the independent blocks. The last block changes the total sum by $4$, so it is important to put it last in this construction.
+
+\section{Twisted relations}
+
+Let us return to the standard parametrization problem from \cite{book}. Suppose we impose some ordinary equations on the free complex sphere, together with the twists of some other equations. Which ordinary and twisted equations follow?
+
+For a permutation pairing $p$ with permutation $\sigma$, write $A_i,B_i$ for its $2$ monomials. Here $i$ is the list of indices on the strings. We put
+\[
+ \varepsilon_p(i)=(-1)^{\#\{(r,s)\mid r<s,\ \sigma(r)>\sigma(s),\ i_r\ne i_s\}} .
+\]
+Each crossing of different indices contributes a minus sign. In counting the crossings, $z_i$ and $z_i^*$ have the same index.
+
+For instance the reversal of $3$ letters has $3$ crossings. If $2$ indices coincide and the third is different, just $2$ crossings contribute. Thus the twisted alternating reversal reads
+\[
+ z_i z_j^*z_k=
+ \begin{cases}
+ -z_k z_j^*z_i&\text{if }i,j,k\text{ are distinct},\\
+ z_k z_j^*z_i&\text{otherwise}.
+ \end{cases}
+\]
+Imposing both reversals forces the product to vanish for $3$ distinct indices.
+
+\begin{defn}
+The standard parametrization of $X$ is the pair of systems
+\[
+ \begin{aligned}
+ \mathcal P(X)&=\{p\mid A_i=B_i\text{ for all }i\},\\
+ \overline{\mathcal P}(X)&=\{p\mid A_i=\varepsilon_p(i)B_i\text{ for all }i\}.
+ \end{aligned}
+\]
+We call $X$ mixed monomial when obtained by imposing ordinary and twisted monomial relations on the free complex sphere.
+\end{defn}
+
+For a mixed monomial sphere $X$, imposing all the equations recorded in these $2$ systems gives back $X$. To form $\bar X$, choose any presentation of $X$ and exchange the ordinary and twisted equations.
+
+\begin{lem}\label{twist}
+Twisting is independent of the presentation, and
+\[
+ \mathcal P(\bar X)=\overline{\mathcal P}(X),\qquad
+ \overline{\mathcal P}(\bar X)=\mathcal P(X).
+\]
+In particular twisting commutes with intersections.
+\end{lem}
+\begin{proof}
+Take self-adjoint unitaries $c_1,\ldots,c_N$ in a Clifford algebra, with $c_i c_j=-c_j c_i$ for $i\ne j$. Every solution $(z_i)$ of the chosen presentation gives a solution of the exchanged presentation by putting
+\[
+ w_i=z_i\otimes c_i .
+\]
+Indeed both sphere equations are preserved. In the second factor the words corresponding to $A_i,B_i$ differ by the sign $\varepsilon_p(i)$, since $c_i^*=c_i$.
+
+Conversely, we can start with any solution of the exchanged presentation and apply the same substitution. The products of the $c_i$ are invertible, so each equation for the $w_i$ gives the equation with the opposite twist for the $z_i$. This proves both equalities. Intersections just combine the lists of equations.
+\end{proof}
+
+We will need $2$ simple tests for the sign. The number of crossings on string $r$ has the parity of $\sigma(r)-r$, since each crossing changes its position by one.
+
+With indices $1,2$ sum these counts over the strings labeled $1$. A crossing between $2$ such strings is counted twice. Thus the sign is always positive if $\sigma$ preserves parity. Conversely, labeling just string $r$ by $1$ tests the parity of $\sigma(r)-r$.
+
+With indices $1,2,3$ let $n_{ab}$ count crossings between $a$ and $b$. If $\sigma$ preserves parity, the same computation gives $n_{12}+n_{13}$ even, and likewise for the other $2$ sums. Hence
+\[
+ n_{12}=n_{13}=n_{23}\ (2),\qquad
+ \varepsilon_p(i)=(-1)^{n_{23}}.
+\]
+We can now detect any crossing by putting $2,3$ on its $2$ strings and $1$ everywhere else.
+
+\begin{prop}
+For $N\geq3$, if $X$ is defined by ordinary monomial relations alone, then
+\[
+ \overline{\mathcal P}(X)=\{p\in\mathcal P(X)\mid\sigma=1\}.
+\]
+This allows changes of colors on the vertical strings.
+\end{prop}
+\begin{proof}
+The point with all coordinates $1/\sqrt N$ belongs to $X$. Both monomials there are equal and nonzero. The preceding sign tests force $\sigma=1$, and in this case the $2$ equations coincide.
+\end{proof}
+
+Here is the sign test for the reversal on $3$ strings. The numbers count crossings of differently labeled strings. A permutation of the labels gives the other possibilities,
+\[
+ \begin{array}{|c|c|c|c|c|}\hline
+ (i,j,k)&n_{12}&n_{13}&n_{23}&\varepsilon\\ \hline
+ (1,1,1)&0&0&0&+1\\ \hline
+ (1,1,2)&2&0&0&+1\\ \hline
+ (1,2,3)&1&1&1&-1\\ \hline
+ \end{array}
+\]
+The position of the repeated label is immaterial here, since every pair crosses. With $2$ available labels the twist of the reversal is invisible, while with $3$ it is detected on the last row.
+
+We apply these tests to Theorem C. Recall that $\mathcal A,\mathcal H,\mathcal I$ consist of the neutral triples with arbitrary permutation, parity-preserving permutation and identity permutation, respectively. In $\mathcal B$ we impose only $s(e)=s(f)$.
+
+\begin{thm}\label{ninetable}
+For $N\geq3$ let
+\[
+ X=S\cap\bar T,\qquad S,T\in\{S^{N-1}_{\mathbb C},S^{N-1}_{\mathbb C,*},S^{N-1}_{\mathbb C,+}\}.
+\]
+The entry in column $S$ and row $\bar T$ gives $(\mathcal P(X),\overline{\mathcal P}(X))$ in the table
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+ \bar T\ \backslash\ S&S^{N-1}_{\mathbb C}&S^{N-1}_{\mathbb C,*}&S^{N-1}_{\mathbb C,+}\\ \hline
+ \bar S^{N-1}_{\mathbb C}&(\mathcal B,\mathcal B)&(\mathcal H,\mathcal A)&(\mathcal I,\mathcal A)\\ \hline
+ \bar S^{N-1}_{\mathbb C,*}&(\mathcal A,\mathcal H)&(\mathcal H,\mathcal H)&(\mathcal I,\mathcal H)\\ \hline
+ S^{N-1}_{\mathbb C,+}&(\mathcal A,\mathcal I)&(\mathcal H,\mathcal I)&(\mathcal I,\mathcal I)\\ \hline
+\end{array}
+\]
+The exceptional entry $(\mathcal B,\mathcal B)$ corresponds to the union of the coordinate circles.
+\end{thm}
+\begin{proof}
+The bottom row follows from the ordinary parametrizations and the preceding proposition. By Lemma~\ref{twist}, reflecting the table in its main diagonal exchanges the entries in each pair.
+
+Consider the $2$ spaces
+\[
+ S^{N-1}_{\mathbb C}\cap\bar S^{N-1}_{\mathbb C,*},\qquad
+ S^{N-1}_{\mathbb C,*}\cap\bar S^{N-1}_{\mathbb C,*}.
+\]
+Both contain every classical point supported on $2$ coordinates, by the first sign test. Label one string by $2$ and the others by $1$. Varying the phase of the second coordinate forces that string to keep its sign in either kind of equation. Thus all relations are neutral.
+
+On these points the $2$ monomials of any neutral relation agree, and we can make them nonzero. The first sign test now forces every twisted relation to preserve parity. All of $\mathcal H$ is imposed on the twisted side, so this gives precisely $\mathcal H$. On the ordinary side the first space has all of $\mathcal A$, and the second has $\mathcal H$ by twist invariance.
+
+Finally, on $S^{N-1}_{\mathbb C}\cap\bar S^{N-1}_{\mathbb C}$ we have $z_i z_j=0$ for $i\ne j$ by commutation and anticommutation. We get exactly the coordinate circles. A product with several indices vanishes, and with one index we need precisely equality of the $2$ charges. This gives $(\mathcal B,\mathcal B)$.
+\end{proof}
+
+At $N=2$ the $2$ equations coincide for parity-preserving permutations. Thus $S^{N-1}_{\mathbb C,*}=\bar S^{N-1}_{\mathbb C,*}$, with pair $(\mathcal H,\mathcal H)$. The classical sphere has pair $(\mathcal A,\mathcal H)$, its twist has $(\mathcal H,\mathcal A)$, and their intersection has $(\mathcal B,\mathcal B)$. Both spheres are contained in $S^{N-1}_{\mathbb C,*}$.
+
+On the free sphere both systems consist of the neutral triples preserving heights and allowing crossings only at distance zero, by Proposition~\ref{smalltorus} and twist invariance. At $N=1$ all $9$ spheres are the circle, with pair $(\mathcal B,\mathcal B)$.
+
+Let us now take $2$ spheres from the line families in Theorem~\ref{main}. Write $\mathcal I_F$ for the neutral triples preserving heights exactly, with crossing distances outside $F$. All their permutations preserve parity, since the height and the sign of a step determine the parity of its position.
+
+For $F=2\mathbb N_0$ and $G=\mathbb N$, the two systems differ even on short words,
+\[
+ \begin{array}{|l|c|c|c|}\hline
+ \text{relation}&\text{distance}&\mathcal I_F&\mathcal I_G\\ \hline
+ \text{alternating reversal}&0&\text{no}&\text{yes}\\ \hline
+ \text{exchange of }+-\text{ and }-+&1&\text{yes}&\text{no}\\ \hline
+ \end{array}
+\]
+Imposing the second system with a twist leaves the first unchanged, and conversely.
+
+\begin{thm}\label{twolines}
+Let $N\geq3$ and take any $2$ neutral monomial line spheres $S^{N-1}_{\mathbb C,[F]},S^{N-1}_{\mathbb C,[G]}$ in their standard parametrizations. We have
+\[
+ \mathcal P(S^{N-1}_{\mathbb C,[F]}\cap\bar S^{N-1}_{\mathbb C,[G]})=\mathcal I_{F},\qquad
+ \overline{\mathcal P}(S^{N-1}_{\mathbb C,[F]}\cap\bar S^{N-1}_{\mathbb C,[G]})=\mathcal I_{G} .
+\]
+In particular all these intersections are distinct for distinct ordered pairs of standard parameters.
+\end{thm}
+
+\begin{proof}
+Put $X=S^{N-1}_{\mathbb C,[F]}\cap\bar S^{N-1}_{\mathbb C,[G]}$. We have $\mathcal I_F\subset\mathcal P(X)$ by construction. By Lemma~\ref{twist} it suffices to prove the reverse inclusion. As above, the classical points supported on $2$ coordinates force neutrality.
+
+We need to test heights and crossings separately. On $l^2(\mathbb Z)\otimes\mathbb C^2$ put
+\[
+ (z_i\xi)(h)=r_i(h)c_i\xi(h+1),\qquad
+ (z_i^*\xi)(h)=r_i(h-1)c_i\xi(h-1),
+\]
+where $c_1=1$ and $c_2,c_3$ are anticommuting self-adjoint unitaries. Set $z_i=0$ for $i>3$. Take $r_i(h)\geq0$ with $r_1(h)>0$ and $\sum_{i=1}^3r_i(h)^2=1$. The sphere equations use this normalization at $h$ and at $h-1$.
+
+Reading a word from $h$, a step at lower height $a$ contributes $r_i(h+a)c_i$ for either sign. The final shift is the total charge. For a triple in $\mathcal I_G$ the products of radii therefore agree. The matrix products differ by $(-1)^{n_{23}}$, exactly the twisting sign. Thus every choice of radii works for the twisted equations.
+
+First take $r_3=0$. The ordinary equations hold as well. If a proposed relation matches different heights $a,b$, put $2$ on that string and $1$ elsewhere. Choose $r_2$ supported at $a$ with $r_2(a)=1/2$. At $h=0$ the first product is nonzero and the second vanishes.
+
+Now suppose $2$ strings cross at heights $a,b$ with $|a-b|\in F$. Support $r_2,r_3$ at $a,b$ respectively, each with value $1/2$ there. This works even for $a=b$. For a relation in $\mathcal I_F$ with nonzero products at $h$, the steps labeled $2,3$ must occur at heights $a-h,b-h$ respectively. A string labeled $2$ therefore cannot cross one labeled $3$. Hence $n_{23}=0$ and the ordinary equations hold.
+
+In the proposed relation put $2,3$ on the chosen strings and $1$ elsewhere. At $h=0$ both products are nonzero and $n_{23}=1$. They have opposite signs, as desired.
+\end{proof}
+
+For the crossing test we can use the matrices
+\[
+ c_1=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+ c_2=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ c_3=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Thus the $2$ marked strings contribute either $c_2c_3$ or $c_3c_2$. The scalar weights locate the crossing, and the matrices distinguish the $2$ orders. This is why the test works even when all other indices are equal to $1$.
+
+\section{Periodic models and their limits}
+
+For $N\geq3$ we still have to compute the standard parametrizations of
+\[
+ S^{N-1}_{\mathbb C,(p)}\cap\bar S^{N-1}_{\mathbb C,(q)},\qquad
+ S^{N-1}_{\mathbb C,(p)}\cap\bar S^{N-1}_{\mathbb C,[F]}.
+\]
+By Lemma~\ref{twist} this will also give the answer with the factors interchanged before twisting. Both spaces are invariant under the circle action $z_i\to \lambda z_i$, since all their equations are neutral. We first use this symmetry to write the coordinates as weighted shifts. The cyclic representation of \cite{bb} gives matrix models at finite period. We use the integer line so that the same proof will also apply without a period.
+
+\begin{lem}
+\label{periodic}
+The sphere $S^{N-1}_{\mathbb C,(p)}$ and each of its circle-invariant closed subspaces admit a faithful family of models on $l^2(\mathbb Z)$ of the form
+\[z_i e_{h+1}=v_{ih} e_h,\qquad v_h\in S^{N-1}_{\mathbb C},\qquad v_{h+p}=v_h.\]
+For $S^{N-1}_{\mathbb C,(p)}$ itself we can take any $p$ unit vectors.
+\end{lem}
+
+\begin{proof}
+Give $z_i$ degree $1$ and $z_i^*$ degree $-1$. Words of degree zero can be interchanged, since each returns to its starting height. Thus the fixed point algebra for the circle action is commutative.
+
+Let $E$ be the average over the circle. For each character $\chi$ of the fixed point algebra take the GNS representation of $\chi E$, with cyclic vector $\xi$. These representations form a faithful family, since $E$ is faithful and the characters separate points.
+
+Vectors $x\xi,y\xi$ coming from words of different degrees are orthogonal by averaging. If $x,y$ have the same degree we have
+\[
+ x^*y y^*x=x^*x y^*y,\qquad
+ |\chi(x^*y)|^2=\chi(x^*x)\chi(y^*y).
+\]
+Indeed we may exchange the second and fourth blocks, which start at the same height. The second equality says that the Gram determinant of $x\xi,y\xi$ vanishes. Thus each degree space has dimension at most one. From any nonzero vector, some $z_i$ and some $z_j^*$ give nonzero vectors by the sphere equations. Starting with $\xi$, we reach every degree.
+
+Choose a unit vector $e_h$ in degree $-h$. We get $z_i e_{h+1}=v_{ih}e_h$ with $\|v_h\|=1$. Apply the end exchange on $p+1$ positive steps, choosing nonzero entries in between. Cancelling these entries gives
+\[
+ v_{ih}v_{j,h+p}=v_{jh}v_{i,h+p}.
+\]
+Thus $v_{h+p}$ is proportional to $v_h$. Rephasing $e_h$ multiplies the weight vector on each edge by the ratio of the phases at its ends. We can prescribe these ratios successively in both directions from $0$, so we can make $v_h$ periodic.
+
+Conversely, to compute the coefficient from $e_{h+n}$ to $e_h$ of a word of degree $n$, read its walk starting at $h$. At lower height $l$ use $v_{il}$ for an upward step and $\bar v_{il}$ for a downward step. Periodicity gives all the required exchanges.
+\end{proof}
+
+As an example take $p=2$. There are just $2$ unit vectors $v_0,v_1$. Identifying sites modulo $2$ gives the cyclic model of Section 1,
+\[
+ Z_i=\begin{pmatrix}0&v_{i0}\\v_{i1}&0\end{pmatrix},
+ \qquad
+ Z_i Z_j^*=\begin{pmatrix}v_{i0}\bar v_{j0}&0\\0&v_{i1}\bar v_{j1}\end{pmatrix}.
+\]
+One step now exchanges the sites. On the integer line one keeps track of the final shift as well. A product starting at height $0$ has, for instance,
+\[
+ \begin{array}{|c|c|c|}\hline
+ \text{word}&\text{coefficient}&\text{final height}\\ \hline
+ z_i z_j z_k&v_{i0}v_{j1}v_{k0}&3\\ \hline
+ z_i z_j^* z_k&v_{i0}\bar v_{j0}v_{k0}&1\\ \hline
+ z_i^* z_j z_k&\bar v_{i1}v_{j1}v_{k0}&1\\ \hline
+ \end{array}
+\]
+and the matrix in the cyclic model records the final height only modulo $2$.
+
+Let us answer the questions about the $2$ limit spheres in \cite{bb}. A balanced monomial has as many coordinates as adjoints. Suppressing the dimension and the ground field in the notation of that paper, we have
+\[
+ \begin{array}{|c|l|}\hline
+ \text{sphere}&\text{words commuting with one another}\\ \hline
+ S_{\infty}&\text{all balanced words of length }2\\ \hline
+ S_{\infty-}&\text{all balanced words of arbitrary length}\\ \hline
+ \end{array}
+\]
+The minus sign in $\infty-$ matters. The first row sees only the $2$ edges adjacent to the starting point of the walk. The second row sees the entire line.
+
+\begin{thm}\label{limits}
+For $N\geq2$ we have
+\[
+ \overline{\bigcup_{p\geq1} S^{N-1}_{\mathbb C,(p)}}
+ =S_{\infty-}=S^{N-1}_{\mathbb C,[\emptyset]}
+ \ \subsetneq\ S_{\infty}=S^{N-1}_{\mathbb C,[\{2,3,\ldots\}]}.
+\]
+The bar over the union denotes the closed union, given by the intersection of the defining ideals. No finite list of $*$-polynomial equations in the coordinates defines $S_{\infty-}$.
+\end{thm}
+\begin{proof}
+Interchanging two balanced blocks preserves signs and heights. Swapping $+-$ with $+-$ gives only distance $0$. Swapping $+-$ with $-+$ gives only distance $1$. These exhaust the distances for length $2$. Swapping $+-$ with $-^d+^d$ gives all distances from $1$ to $d$. Thus Theorem~\ref{read} gives the two line parameters for $N\geq3$. The identities of spheres descend to $N=2$ by setting the last coordinate equal to zero at $N=3$.
+
+The proof of Lemma~\ref{periodic} up to the end exchange gives a faithful family on the line for $S^{N-1}_{\mathbb C,[\emptyset]}$. Indeed, it used only the commutation of balanced words and the exchange of blocks starting at equal heights. Conversely every sequence of unit vectors gives such a model by the coefficient formula of that lemma.
+
+For a polynomial $P$ and a finitely supported vector $\xi$, the vector $P(z)\xi$ uses only finitely many weights. Extend that finite interval periodically. The resulting model has the same value on $\xi$, and factors through the corresponding periodic sphere. Taking norms and then using density gives
+\[
+ \|P\|_{S_{\infty-}}=\sup_{p\geq1}\|P\|_{S^{N-1}_{\mathbb C,(p)}}.
+\]
+By continuity the periodic quotients separate the whole $C^*$-algebra. This proves the closed union assertion.
+
+Now fix a degree bound $r\geq2$ and take $l>2r$. On $l^2(\mathbb Z)\otimes\mathbb C^2$ use matrix weights,
+\[
+ \begin{aligned}
+ z_1(e_{h+1}\otimes v)&=e_h\otimes v/\sqrt2,\\
+ z_2(e_{h+1}\otimes v)&=e_h\otimes W_h v/\sqrt2,\qquad z_i=0\quad(i>2).
+ \end{aligned}
+\]
+Take $W_0,W_l$ to be noncommuting unitaries and all other $W_h=1$. Both sphere equations hold. From any given site a word of length at most $r$ can reach at most one exceptional weight. On this interval we can diagonalize all the weights together and extend the two scalar sequences to the line. Thus every polynomial identity of degree at most $r$ on $S_{\infty-}$ holds for these operators, as we see by testing it at each site.
+
+In particular the $z_i$ satisfy the defining commutators of $S_\infty$ if we take $r\geq4$. But on the fiber at $l$ we have
+\[
+ z_2 z_1^*=\frac{W_l}{2},\qquad (z_1^*)^l z_2 z_1^{l-1}=\frac{W_0}{2^l}.
+\]
+These balanced monomials fail to commute. This proves both strictness and the assertion about finite lists.
+\end{proof}
+
+We next compute the twisting sign on the products which are nonzero. Suppose that the supports $A_h=\{i\mid v_{ih}\ne0\}$ have period $g$ dividing $p$. The vectors themselves need only have period $p$. Choose $b_h\in A_h$ periodically modulo $g$.
+
+With $u_i$ the coordinate vectors over $\mathbb F_2$, put
+\[
+ L_h=span\{u_i+u_j\mid i,j\in A_h\},\qquad
+ T=\sum_{h=0}^{g-1}u_{b_h},\qquad R=diag((-1)^{T_i}).
+\]
+Thus $L_h$ records the changes of index possible at height $h$. If $A_h$ is a singleton, $L_h=0$. For $A_h=\{1,2\}$ it is the line spanned by $u_1+u_2$, orthogonal to itself. For $N\geq3$ we have $(u_1+u_2)\cdot(u_1+u_3)=1$.
+
+\begin{lem}
+\label{periodsign}
+Consider a neutral permutation pairing matching lower heights
+$l_r,l'_{\sigma(r)}$ modulo $g$. Put $m_r=(l'_{\sigma(r)}-l_r)/g$.
+For its twisted relation to hold we must have $L_{l_r}\perp L_{l_s}$
+for every crossing $r,s$, at every starting height. Under this orthogonality
+condition the sign on supported indices is
+\[\prod_r(-1)^{m_r(T_{i_r}+T_{b_{l_r}})}.\]
+Here the heights include the starting height of the walk.
+\end{lem}
+
+\begin{proof}
+Consider a crossing of strings $r,s$. Vary the first index between $i,i'\in A_{l_r}$ and the second between $j,j'\in A_{l_s}$. On supported indices the ratio of the $2$ monomials is a product of functions of the individual indices. Thus if it equals the twisting sign, we must have
+\[
+ \varepsilon(i,j)\varepsilon(i',j')=\varepsilon(i',j)\varepsilon(i,j').
+\]
+Every crossing except the chosen one cancels from this test. Its contribution to the exponent is $1+u_i\cdot u_j$, so the test gives $(u_i+u_{i'})\cdot(u_j+u_{j'})=0$. This is precisely the required orthogonality.
+
+Now write $u_{i_r}=u_{b_{l_r}}+\delta_r$ with $\delta_r\in L_{l_r}$. In the exponent the quadratic terms vanish by orthogonality. For the constant term label every edge of the integer line by the Clifford generator $c_{b_l}$ at its lower height $l$. Backtracking cancels since $c_{b_l}^2=1$. Both walks have the same endpoints, so the products of these generators agree and the constant term is zero.
+
+To compute the linear term in $\delta_r$, compare the prefixes before the $2$ ends of string $r$. Their final vertices differ by $gm_r$, since the signs on this string agree. Count upward steps positively and downward steps negatively. Follow the first prefix backwards and then the second one forwards. After cancelling backtracking we traverse an interval of signed length $gm_r$. Thus the difference of the counts at each residue is $m_r$.
+
+The strings occurring in just one prefix are exactly those crossing $r$. Reducing the counts modulo $2$, we see that each residue occurs $m_r$ times modulo $2$ among these strings. Thus the linear term is $m_r\delta_r\cdot T$, giving the formula.
+\end{proof}
+
+The sign formula has a useful interpretation. A string moving by an even number of periods contributes $1$. For an odd number of periods we compare the sign of its index with that of the base index. For example take $g=2$, $A_0=\{1,2\}$ and $b_0=1$. The supports in the next table satisfy all pairwise orthogonality conditions,
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ A_1 & T & R &\text{sign on a move of index }2\text{ from }0\text{ to }2\\ \hline
+ \{1\}&0&diag(1,1,1)&+1\\ \hline
+ \{3\}&u_1+u_3&diag(-1,1,-1)&-1\\ \hline
+ \end{array}
+\]
+where $N=3$. The index $2$ can be used at height zero in either model. Its contribution changes when we change the support at the other height.
+
+The greatest common divisor gives a period for the supports. The $2$ signs in the table explain why the period of the projective weights can be twice as large. To see the doubling, take the second row of the table. On the first $2$ coordinates we can use
+\[
+ Rv\notin\mathbb C v,\qquad R^2v=v,\qquad
+ R=diag(-1,1),\quad v=(1,1)^t/\sqrt2.
+\]
+Use $v,Rv$ alternately at the even heights and $e_3$ at every odd height. The supports have period $2$, while the lines through the vectors have period $4$. We will use this example to distinguish the periods $2$ and $4$ when $p=4,q=6$.
+
+\begin{thm}
+\label{twoperiods}
+For $N\geq3$ and $X=S^{N-1}_{\mathbb C,(p)}\cap\bar S^{N-1}_{\mathbb C,(q)}$, write $p=ga,q=gb$ with $g=\gcd(p,q)$. We have
+\[\begin{array}{|c|c|c|}\hline
+\text{condition}&\mathcal P(X)&\overline{\mathcal P}(X)\\ \hline
+a,b\text{ odd}&\mathcal P(S^{N-1}_{\mathbb C,(g)})&\mathcal P(S^{N-1}_{\mathbb C,(g)})\\ \hline
+a\text{ even}&\mathcal P(S^{N-1}_{\mathbb C,(2g)})&\mathcal P(S^{N-1}_{\mathbb C,(g)})\\ \hline
+b\text{ even}&\mathcal P(S^{N-1}_{\mathbb C,(g)})&\mathcal P(S^{N-1}_{\mathbb C,(2g)})\\ \hline
+\end{array}\]
+The exception is $p,q$ both odd and coprime. Here we obtain the union
+of the coordinate circles, and both systems consist of all permutations
+with equal total degrees on the $2$ sides.
+\end{thm}
+
+\begin{proof}
+Use the models of Lemma~\ref{periodic}. In the twisted exchange of the ends of a positive word of length $q+1$, choose supported indices throughout. After the exchange the product must still be nonzero. This gives $A_{h+q}=A_h$, and since $p$ is also a period, the supports have period $g$.
+
+The first string in this exchange crosses strings of every residue, including its own. By Lemma~\ref{periodsign} we have $L_h\perp L_k$ for all $h,k$, including $h=k$.
+
+Put $w_h=[v_h]$ in projective space. Choose the base index $b_h$ at the last step and vary the first index $i$. Only the end strings change heights, by $q$ and $-q$. The sign formula gives
+\[
+ \frac{v_{i,h+q}}{v_{b_h,h+q}}
+ =(-1)^{b(T_i+T_{b_h})}\frac{v_{ih}}{v_{b_h,h}},
+ \qquad\text{hence}\qquad w_{h+q}=R^b w_h .
+\]
+Conversely, this recurrence and the orthogonality conditions suffice. Indeed, for end indices $i,j$ divide the displayed identities for $i$ and $j$. This gives the sign $(-1)^{b(T_i+T_j)}$ of the exchange. The middle factors cancel, and if a factor vanishes both products vanish. This exchange presents the twisted sphere by Theorem~\ref{periodgen} and Lemma~\ref{twist}.
+
+We have $w_{h+p}=w_h$. Iterating the recurrence $a$ times gives $R^{ab}w_h=w_h$, since $aq=bp$. If $a,b$ are odd, $R$ fixes each $w_h$, so $w_h$ has periods $p,q$ and hence $g$. If $b$ is even we again get period $g$. If $a$ is even, write $1=ua+vb$ with $u,v$ integers. Then $v$ is odd and $w_{h+g}=Rw_h$.
+
+Thus in the last case the ordinary end exchange holds at $2g$ and the twisted one at $g$. For $b$ even these roles are reversed, and for $a,b$ odd both hold at $g$. This proves the inclusions in the table.
+
+To check maximality, first use the coordinate circles to force equal total degrees. Next choose arbitrary singleton supports at the $g$ residues. Label each step of the first word by the unique available index. If a string changes residue we can assign different indices to those $2$ residues, making just the second product zero.
+
+For $g\geq2$ take $A_0=\{1,2\}$, $A_1=\{1\}$, and all other supports equal to $\{3\}$, with $b_0=1$. Now $R_{11}=R_{22}$, so arbitrary $g$-periodic vectors with these supports work. Translate the starting height to put a chosen step at residue zero. Use index $2$ there and the base indices elsewhere. Varying the phase of the second entry forces that string to keep its sign.
+
+For $a$ even take instead $A_0=\{1,2\}$ and all other supports equal to $\{3\}$. With $b_0=1$ we get $R_{11}=-R_{22}$. Choose $v_{h+g}=Rv_h$, consistent with both required periods. The same phase test works even for $g=1$. Changing the chosen index from $1$ to $2$ changes the ratio of the products by $(-1)^{m_r}$. An ordinary relation therefore requires $m_r$ even on every string. This proves maximality. For $b$ even use Lemma~\ref{twist}.
+
+Finally if $g=1$ and $a,b$ are odd, we have $T=u_{b_0}$. The diagonal of $R$ is negative at $b_0$ and positive elsewhere. Since $Rw_h=w_h$ projectively, only $b_0$ can occur. We obtain precisely the coordinate circles.
+\end{proof}
+
+Here are $3$ examples with $g=2$, giving the periods on each side,
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ (p,q)&(a,b)&\text{ordinary}&\text{twisted}\\ \hline
+ (6,10)&(3,5)&2&2\\ \hline
+ (4,6)&(2,3)&4&2\\ \hline
+ (6,4)&(3,2)&2&4\\ \hline
+ \end{array}
+\]
+For $(p,q)=(4,6)$ consider words without adjoints. The twisted end exchange already holds on $3$ letters, while the first ordinary end exchange needs $5$ letters.
+
+We next combine a period $p$ with a line sphere $S^{N-1}_{\mathbb C,[F]}$ in standard form. Record the residues
+\[
+ B=\{b\in\mathbb Z_p\mid b=\pm d\ (p)\text{ for some }d\in\mathbb N_0-F\}.
+\]
+These are exactly the height differences at crossings, taken in both orders, by Proposition~\ref{everydistance} for positive distances and the alternating reversal for distance zero.
+
+\begin{prop}
+\label{lineperiod}
+For $N\geq3$ and $X=S^{N-1}_{\mathbb C,(p)}\cap\bar S^{N-1}_{\mathbb C,[F]}$ we have $\mathcal P(X)=\mathcal P(S^{N-1}_{\mathbb C,(p)})$.
+If $B$ is the whole residue group we have
+$\overline{\mathcal P}(X)=\mathcal P(S^{N-1}_{\mathbb C,(2p)})$.
+Otherwise $\overline{\mathcal P}(X)$ consists of all neutral triples
+preserving heights exactly, with crossing differences
+in $B$ modulo $p$.
+\end{prop}
+
+\begin{proof}
+Apply Lemma~\ref{periodsign} with $g=p$. For the twisted line equations every $m_r$ vanishes. Thus the necessary and sufficient condition on the periodic models is
+\[
+ L_h\perp L_k\qquad(h-k\in B\text{ in }\mathbb Z_p).
+\]
+Arbitrary singleton supports force matching modulo $p$ as before. We can also take $A_h=\{1,2\}$ everywhere, since the line spanned by $u_1+u_2$ is orthogonal to itself. Varying the phase on one marked string forces neutrality. This settles the ordinary system.
+
+Suppose a proposed twisted relation has a crossing with difference outside $B$. At the $2$ residues take supports $\{1,2\},\{1,3\}$, using $\{1,2,3\}$ if the residues coincide. Take singletons elsewhere. These supports satisfy the model conditions but violate orthogonality at the proposed crossing.
+
+If $B$ is proper, no string can therefore have $m_r\ne0$. Indeed the signed prefix count in Lemma~\ref{periodsign} is then nonzero at every residue. Each residue must occur on some string crossing $r$, which would give every possible difference. Conversely, for exact matching and crossing differences in $B$ the sign formula gives $1$, as required.
+
+For full $B$, displacements by multiples of $2p$ work by the sign formula. To exclude an odd multiple of $p$, take $A_0=\{1,2\}$, $b_0=1$, and all other supports equal to $\{3\}$. Translate the selected step to residue zero and change only its index from $1$ to $2$. The sign changes, while the ordinary relation holds.
+\end{proof}
+
+For instance take $p=3$ and allow only distance $1$ on the line. With $F=\mathbb N_0-\{1\}$ we obtain
+\[
+ X=S^{N-1}_{\mathbb C,(3)}\cap\bar S^{N-1}_{\mathbb C,[F]},
+ \qquad B=\{1,2\}.
+\]
+Thus $0\notin B$. The new positive forbidden distances are the multiples of $3$, and zero is still forbidden. In particular
+\[
+ \overline{\mathcal P}(X)=\mathcal P(S^{N-1}_{\mathbb C,[3\mathbb N_0]}).
+\]
+The maximal twisted system permits crossings at all distances prime to $3$. Infinitely many new equations have appeared by intersecting with a single periodic sphere.
+
+In general, to put the answer for proper $B$ in the form of Theorem A, start with the positive integers whose residues are outside $B$. Adjoin $0$ and take the Arf closure, then keep $0$ as a forbidden distance only if $0\notin B$. Indeed the proof with $2$ cuts and the construction by excursions work for an arbitrary starting set of forbidden distances. This gives exactly the canonical line parameter. Lemma~\ref{twist} supplies the reversed intersections as well.
+
+We conclude with dimension $2$. We continue to write $\mathcal P(S^{N-1}_{\mathbb C,(p)})$ for the neutral system matching heights modulo $p$. In the line systems we always remove zero from the forbidden set, as prescribed by Proposition~\ref{smalltorus}.
+
+\begin{prop}\label{mixedtwo}
+At $N=2$ the twist fixes every neutral line sphere and every $S^{N-1}_{\mathbb C,(p)}$ with $p$ even. The intersections of $2$ line spheres, or of a periodic sphere with a twisted line sphere, satisfy
+\[
+ S^{N-1}_{\mathbb C,[F]}\cap\bar S^{N-1}_{\mathbb C,[G]}=S^{N-1}_{\mathbb C,[F\cap G]},\qquad S^{N-1}_{\mathbb C,(p)}\cap\bar S^{N-1}_{\mathbb C,[F]}=S^{N-1}_{\mathbb C,(p)}.
+\]
+On each of these ordinary spheres the twisted system is the parity-preserving part of the ordinary system.
+\end{prop}
+\begin{proof}
+Every defining permutation of a line sphere or of an even period preserves parity. The binary sign is therefore $1$. The ordinary intersection formulas follow as before, since the argument with generated categories still applies. For an extra twisted relation the point $(1,1)/\sqrt2$ forces the sign to be $1$ on every assignment, which is exactly parity preservation.
+\end{proof}
+
+There is one more effect for $2$ odd periods. Each model will have a single index available at each residue. This does not require the index to be the same at different residues.
+
+\begin{thm}
+Let $N=2$ and $X=S^{N-1}_{\mathbb C,(p)}\cap\bar S^{N-1}_{\mathbb C,(q)}$, with $g=\gcd(p,q)$. If $p,q$ are both even, both systems are $\mathcal P(S^{N-1}_{\mathbb C,(g)})$. If exactly one is even, the table of Theorem~\ref{twoperiods} holds. If both are odd, both systems consist of all triples satisfying
+\[
+ s(e)=s(f),\qquad h_r=h'_{\sigma(r)}\ (g)
+\]
+for every $r$, allowing sign changes.
+\end{thm}
+\begin{proof}
+For $2$ even periods the twist disappears and the ordinary intersection is $S^{N-1}_{\mathbb C,(g)}$ with $g$ even. Otherwise $g$ is odd. The model and the calculation up to the projective recurrence in Theorem~\ref{twoperiods} work without change.
+
+If $p$ is even and $q$ is odd, take $A_0=\{1,2\}$ and all the other supports equal to $\{1\}$. With every $b_h=1$ we have $T=u_1$, since $g$ is odd. Thus $R$ has opposite signs on the $2$ coordinates. As before we can prescribe $w_{h+g}=Rw_h$. Varying the phase at index $2$ forces neutrality, and comparing its sign after translation forces matching modulo $2g$ for ordinary relations. The arbitrary singleton tests give matching modulo $g$ for twisted relations. This proves maximality, and twisting proves the other case.
+
+If both periods are odd we have $Rw_h=w_h$ projectively. The $2$ diagonal entries of $R$ have opposite signs for every choice of base indices since $T_1+T_2=1$ in $\mathbb F_2$. Thus each support is a singleton. The arbitrary singleton tests and the coordinate circles force the displayed conditions.
+
+Conversely, under these conditions either both products vanish or the label of every step is determined by its residue. Each available coefficient has modulus one. Traversing an edge and coming back multiplies it by its conjugate, so the product depends only on the endpoints. The Clifford products agree by the same cancellation, so the twisting sign is $1$. This gives both assertions.
+\end{proof}
+
+At $N=1$ there is no distinction between the twists, and every neutral sphere is the circle. This finishes the standard parametrization for intersections of neutral spheres with twists of neutral spheres. For the other rows in the table the ordinary classification applies, as does the exchange of the systems under twisting. A further question is to compute both maximal systems for arbitrary mixed presentations with changes of signs among the defining relations.
+
+\section{Affine quantum isometries}
+
+How can we recover relations on arbitrary matrix entries from the equations of one column? This is the question in Theorem D. An affine action of $H\subset U_N^+$ on $S$ is given by a $*$-homomorphism on $C(S)$ of the form
+\[
+ \Phi(z_i)=\sum_a u_{ia}\otimes z_a.
+\]
+We write $G^+(S)$ for the largest such $H$, as in \cite{book}. We use the universal versions of the compact matrix quantum groups. For the general formalism see Wang \cite{wfree,wfinite} and Woronowicz \cite{cmp}. For a sign word $w$ the tensor product $u^w$ uses $u$ at each $+$ and $\bar u$ at each $-$. Thus for $w=+-$ we have
+\[
+ \Phi(z_i z_j^*)=\sum_{a,b}u_{ia}u_{jb}^*\otimes z_a z_b^*.
+\]
+The problem with reading off the coefficients is that the monomials on the right can be linearly dependent.
+
+Let $\mathcal C$ be any category of colored pairings in Theorem~\ref{list}. For a pairing $\pi$ on $w$ put
+\[
+ \xi_\pi=\sum_I\delta_\pi(I)e_I,\qquad
+ e_I=e_{i_1}\otimes\ldots\otimes e_{i_l}.
+\]
+The easy quantum group $G_{\mathcal C}\subset U_N^+$ is defined by requiring these vectors to be fixed. By the Tannaka-Krein duality of Woronowicz \cite{wor},
+\[
+ Fix_{G_{\mathcal C}}(u^w)
+ =span\{\xi_\pi\mid\pi\in\mathcal C(w)\}.
+\]
+Indeed the spans of the corresponding maps form a rigid tensor category, with closed loops contributing $N$. The vectors need only span the fixed space. Their Gram matrix is given by $\langle\xi_\pi,\xi_\rho\rangle=N^{|\pi\vee\rho|}$, since each component of the superimposed pairings can be labeled independently.
+
+For a permutation pairing, bending the second row gives the intertwining relation between $u^e$ and $u^f$ for the permutation of the tensor factors. In matrix entries this is exactly the equation of Theorem D. Thus if $\mathcal C$ is generated by a list of permutation pairings, imposing the matrix equations of this list gives $G_{\mathcal C}$.
+
+For the description of homogeneous spaces by rows or columns of the fundamental matrix see \cite{bss}. Freslon, Taipe and Wang \cite{ftw} describe the spectral functor of the first column action in the noncrossing case. Here we want to determine the largest acting group.
+
+Let $S_{\min}$ be the space whose algebra is generated by the first column of $G=G_{\mathcal C}$. We have $S_{\min}\subset S_{\mathcal C}$. Indeed the row equality $\xi_\pi^*u^w=\xi_\pi^*$ applied to $e_1^{\otimes l}$ gives $K_\pi=1$ on this column. Applied to the column of monomials it gives the action on $S_{\mathcal C}$. The coproduct gives the action on $S_{\min}$.
+
+For clarity, the $2$ computations are
+\[
+ \sum_I\delta_\pi(I)u^w_{I,1\ldots1}=1,\qquad
+ \sum_{I,J}\delta_\pi(I)u^w_{IJ}\otimes z_J^w=1\otimes K_\pi.
+\]
+Only the first equation uses the first column. In the second one we can take any $z_1,\ldots,z_N$ satisfying the contractions of $\mathcal C$. We have therefore found an acting group $G$ for both spaces.
+
+To bound any other acting group $H$ we use the Haar projection argument from \cite{iso}. Let $h_G$ be the Haar state. For a finite dimensional unitary representation $v$ of $G$ the matrix
+\[
+ P=(id\otimes h_G)v
+\]
+is the orthogonal projection onto its fixed vectors. Indeed invariance of $h_G$ gives $v(P\otimes1)=P\otimes1$. Averaging leaves every fixed vector unchanged, so $P^2=P$. Since $\|P\|\leq1$ the projection is orthogonal. We will apply this observation twice, with no inclusion assumption on $G,H$.
+
+\begin{lem}\label{haarcolumn}
+Suppose $G=G_{\mathcal C}$ and $H\subset U_N^+$ both act on $Y$, with $S_{\min}\subset Y\subset S_{\mathcal C}$. Put $e=e_1^{\otimes l}$, and write $P_G^w,P_H^w$ for the orthogonal projections onto the fixed vectors of $u^w$. Then
+\[
+ P_H^w P_G^w e=P_G^w e
+\]
+for every word $w$ of length $l$.
+\end{lem}
+\begin{proof}
+The first basis vector is a point of $Y$, by the counit of $G$. On evaluating there, the column of monomials $Z_w=(z_I^w)_I$ becomes $e$. First apply the action of $H$, then that of $G$ on the $Y$ factor. Evaluating at this point gives the column
+\[
+ u_H^w u_G^w e
+\]
+where the $2$ matrices have entries in separate tensor factors. Integrating against the $2$ Haar states gives $P_H^wP_G^w e$. Since $\xi_\pi^* Z_w=1$ throughout for every $\pi\in\mathcal C(w)$, we get
+\[
+ \xi_\pi^*P_H^wP_G^w e=1=\xi_\pi^*e.
+\]
+These vectors $\xi_\pi$ span the range of $P_G^w$. Thus $P_G^w P_H^w P_G^w e=P_G^w e$. Neither projection can increase the norm, so $P_H^w$ fixes $P_G^w e$.
+\end{proof}
+
+We apply this to $ww^*$. Reversing the second set of tensor factors identifies the tensors on this word with matrices, and $e_1^{\otimes 2l}$ with $ee^*$. A fixed vector then corresponds to a matrix commuting with $u^w$. Thus if $B_w$ is the Hilbert-Schmidt projection of $ee^*$ onto $End_G(u^w)$ we have
+\[
+ B_w\in End_H(u^w).
+\]
+We can compute $B_w$ using $G$ alone, and every spectral projection of $B_w$ intertwines for $H$.
+
+Here is the calculation needed on one pair of legs. Identify $\mathbb C^N\otimes\mathbb C^N$ with $M_N$ by $e_i\otimes e_j\to E_{ij}$. On this Hilbert space consider the scalar projection $p$ and the transposition $s$,
+\[
+ p(X)=\frac{Tr(X)}{N}1,\qquad s(X)=X^t.
+\]
+Throughout the computation we assume $N\geq2$.
+
+\begin{lem}\label{localweights}
+Let $a$ be the rank one projection onto $\mathbb C E_{11}$. Project $a$ in Hilbert-Schmidt norm onto either algebra in the table. The resulting operator has eigenvalues
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \text{algebra}&\mathbb C1&\text{symmetric traceless}&\text{antisymmetric}\\ \hline
+ span(1,p)&1/N&1/[N(N+1)]&1/[N(N+1)]\\ \hline
+ span(1,p,s)&1/N&2/[N(N+2)]&0\\ \hline
+ \end{array}
+\]
+so the projection for the largest eigenvalue is $p$ in both cases.
+\end{lem}
+\begin{proof}
+The minimal projections of either algebra are orthogonal for the Hilbert-Schmidt scalar product. For such a projection $q$ its coefficient is
+\[
+ \frac{Tr(qa)}{Tr(q)}=\frac{\|qE_{11}\|^2}{rank(q)}.
+\]
+The scalar part of $E_{11}$ has squared norm $1/N$. The remainder is symmetric of squared norm $1-1/N$. Divide this by $N^2-1$ for the full traceless space and by $N(N+1)/2-1$ for its symmetric part. There is no antisymmetric component.
+\end{proof}
+
+At $N=2$ the eigenvalues are $(1/2,1/6,1/6)$ and $(1/2,1/4,0)$ respectively. In either case the scalar direction is separated from all the others.
+
+Let $\mathcal D$ consist of those pairings in $\mathcal C$ whose vectors are fixed by $H$. This is a category, since the elementary operations on pairings preserve the intertwining property. By Theorem~\ref{list} we need only recover the parameters of $\mathcal C$ inside $\mathcal D$. We begin with the short alternating words at height zero. They distinguish the $3$ possibilities for the local pairings in the periodic case as well as on the line.
+
+\begin{prop}\label{isoper}
+In rows $1$-$4$ we have $\mathcal D=\mathcal C$. In rows $5$-$7$ the categories agree on the sign and crossing tests at distance zero.
+\end{prop}
+\begin{proof}
+In rows $1,5$ use the alternating word of length $4$. All $3$ pairings occur. The projection of $e$ onto their span is invariant under every permutation of the legs, since $e$ and the span are invariant. Averaging over these permutations sends each pairing vector to the same vector, so the projection is a multiple of their sum. It is nonzero since each vector has scalar product $1$ with $e$. Lemma~\ref{haarcolumn} and subtraction of the $2$ noncrossing vectors now give the crossing.
+
+In rows $2,6$ use the alternating word of length $6$. All $6$ matchings of the positive positions to the negative ones occur. Averaging within each sign and subtracting the $5$ noncrossing vectors gives the crossing pairing. This settles the tests at zero, including rows $3,7$ where crossings at zero are forbidden.
+
+In row $4$ take $w=+^{m+1}$. Only the residue $0$ occurs twice, at the ends. Hence the endomorphisms for $G$ are spanned by the identity and the transposition $\tau$ of these ends. The vector $e$ is symmetric in the $2$ end legs. Projecting $ee^*$ gives
+\[
+ B_w=\frac{1+\tau}{N^{m}(N+1)}.
+\]
+Indeed $\tau e=e$, while $Tr(1)=N^{m+1}$ and $Tr(\tau)=N^m$. Thus $\tau$ intertwines for $H$, and Theorem~\ref{periodgen} applies.
+
+In rows $1,2,3$ take $w=+^{2m}$. Group the legs in positions $j,j+m$ for $1\leq j\leq m$. On $ww^*$ each residue occurs $4$ times. The local pairings in order of occurrence are
+\[
+ (12)(34),\quad (14)(23),\quad (13)(24),
+\]
+giving $Np,1,s$ respectively. In row $1$ all are possible. In rows $2,3$ the signs $+,+,-,-$ become $+,-,+,-$ after reversing the signs on the second turn. Only the first $2$ pairings are possible.
+
+Choices at different residues are independent. Thus the endomorphism algebra is a tensor product and $ee^*$ becomes $a^{\otimes m}$. By Lemma~\ref{localweights} the largest eigenvalue of $B_w$ gives $p^{\otimes m}$. This pairs the first $m$ positive legs with the next $m$ in order, realizing $m\in L$ in $\mathcal D$.
+
+The table of Section 3 now gives every pairing of $\mathcal C$ of total sum zero. Indeed $m\in L$ and inclusion in the given row force the period, and the tests at zero distinguish the $3$ rows. Finally for any $\pi\in\mathcal C(v)$ the diagram $\pi\otimes\pi^*$ has sum zero. Thus $\xi_\pi\xi_\pi^*$ intertwines for $H$. By Lemma~\ref{haarcolumn} we can apply it to the $H$-fixed vector $P_G^v e$, obtaining
+\[
+ (\xi_\pi\xi_\pi^*)P_G^v e=\xi_\pi(\xi_\pi^*e)=\xi_\pi.
+\]
+Thus we recover the pairings of nonzero total sum as well.
+\end{proof}
+
+For example, at $m=2$ the projection $p^{\otimes2}$ has range spanned by
+\[
+ \sum_{i,j}e_i\otimes e_j\otimes e_i\otimes e_j .
+\]
+Here the legs are in the original order. Its pairing has equal signs at distance $2$. The computation recovers the rank one projection onto this vector, which can intertwine even if the vector itself is not fixed.
+
+We turn to the line. The proof in \cite{iso} separates all the ideals of a partial order in the neutral case. We will need only a single ideal for each distance. This allows us to treat the extra pairings with equal signs as well.
+
+Fix $d\geq1$ and put $r=d+1$, $w=+^r-^r$. The walk $ww^*$ goes twice from $0$ to $r$ and back. Identify the space of $u^w$ with $M_N^{\otimes r}$ by sending
+\[
+ e_{i_0}\otimes\ldots\otimes e_{i_d}\otimes e_{j_d}\otimes\ldots\otimes e_{j_0}
+ \to E_{i_0j_0}\otimes\ldots\otimes E_{i_dj_d}.
+\]
+Thus $u^w$ acts by conjugation by $u^{\otimes r}$. In particular multiplication of matrices is equivariant. On each height the $4$ visits have signs $+,-,+,-$, and we have the following choices, with $R$ available only in row $5$,
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ &P&Q&R\\ \hline
+ \text{pairing}&(12)(34)&(14)(23)&(13)(24)\\ \hline
+ \text{operator}&Np&1&s\\ \hline
+ \end{array}
+\]
+where $p,s$ are as in Lemma~\ref{localweights}. Here are the $3$ possibilities, with the visits at a single height numbered in their order of occurrence,
+\[
+ \begin{tikzpicture}[x=.81cm,y=.75cm]
+  \foreach \a/\b in {0/P,5.6/Q,11.2/R}{
+   \begin{scope}[xshift=\a*.81cm]
+    \foreach \i in {1,2,3,4}{
+     \fill (\i,0) circle (1.3pt);
+     \node[below] at (\i,0) {$\i$};
+    }
+    \node at (2.5,-1) {$\b$};
+   \end{scope}
+  }
+  \draw[blue!70!black,thick] (1,0) arc(180:0:.5) (3,0) arc(180:0:.5);
+  \draw[magenta!80!black,thick] (6.6,0)..controls (6.6,1.7) and (9.6,1.7)..(9.6,0) (7.6,0) arc(180:0:.5);
+  \draw[thick] (12.2,0) arc(180:0:1) (13.2,0) arc(180:0:1);
+ \end{tikzpicture}
+\]
+To compare heights $i<j$, list only their visits,
+\[
+ \begin{array}{|c|cccc|cccc|}\hline
+ \text{height}&i&j&j&i&i&j&j&i\\ \hline
+ \text{visit}&1&1&2&2&3&3&4&4\\ \hline
+ \end{array}
+\]
+At $i$ the choice $Q$ surrounds all the $j$ visits with one arc and joins the central $2$ visits to $i$ with the other. At $j$ the choice $P$ joins consecutive visits inside each excursion. In either case there is no crossing between heights. In every other case a string at $j$ runs from the first excursion into the second and crosses a string at $i$. Thus if $j-i\in D$ we must have $Q$ at $i$ or $P$ at $j$.
+
+Order $0,\ldots,d$ by $i\prec j$ when $j-i\in D$. This is a strict partial order by additivity. If we use only $P,Q$, choosing $Q$ at $j$ forces $Q$ at every predecessor of $j$. Thus the set $A$ of heights carrying $Q$ must be downward closed. Up to normalization the diagram is the projection
+\[
+ F_A=\prod_{h\notin A}p_h
+\]
+where $p_h$ acts on factor $h$. To get a crossing at distance $d\notin D$, take the smallest such $A$ containing $d$,
+\[
+ A=\{d\}\cup\{h\mid d-h\in D,\ 0\leq h<d\}.
+\]
+Indeed $0\notin A$, so the bottom match is $P$ and the top match is $Q$.
+
+Take for example $D=2\mathbb N$ and $d=3$. The only comparisons are $0\prec2$ and $1\prec3$, so $A=\{1,3\}$. In the pictures the labels are the heights of the successive steps. We show the strings at $0$ in magenta and those at $3$ in blue.
+\begin{center}
+\begin{tikzpicture}[x=.412cm,y=.37cm]
+\foreach \offset in {0,17}{
+ \begin{scope}[xshift=\offset*.412cm]
+ \foreach \h [count=\j from 0] in {0,1,2,3,3,2,1,0,0,1,2,3,3,2,1,0}{
+   \node[below,inner sep=2pt] at (\j,0) {$\scriptstyle\h$};
+   \fill (\j,0) circle (1.1pt);
+ }
+ \foreach \a/\b/\c in {1/14/4.7,6/9/1.35,2/5/1.35,10/13/1.35}{
+   \draw[black!55] (\a,0) .. controls + (0,\c) and + (0,\c) .. (\b,0);
+ }
+ \foreach \a/\b/\c in {3/12/3.65,4/11/2.95}{
+   \draw[blue!70!black,thick] (\a,0) .. controls + (0,\c) and + (0,\c) .. (\b,0);
+ }
+ \ifnum\offset=0
+   \draw[magenta!80!black,thick] (0,0) .. controls + (0,5.55) and + (0,5.55) .. (15,0);
+   \draw[magenta!80!black,thick] (7,0) .. controls + (0,.65) and + (0,.65) .. (8,0);
+   \node at (7.5,-1.7) {$Q,Q,P,Q$};
+ \else
+   \foreach \a/\b in {0/7,8/15}{
+     \draw[magenta!80!black,thick] (\a,0) .. controls + (0,3.55) and + (0,3.55) .. (\b,0);
+   }
+   \node at (7.5,-1.7) {$P,Q,P,Q$};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+The diagram on the left only uses crossings at distance $1$. Replacing $Q$ by $P$ at height $0$ gives the diagram on the right, with a crossing at distance $3$. In terms of projections we have to pass from $p_2$ to $p_0p_2$.
+
+\begin{lem}\label{corner}
+Suppose $d\notin D$ and all the pairings of $\mathcal C$ with crossing distances smaller than $d$ belong to $\mathcal D$. With $A$ as above we have
+\[
+ F_A\in End_H(u^w)
+\]
+in each of rows $5,6,7$.
+\end{lem}
+\begin{proof}
+Put $A'=A\cup\{0\}$. We already have $F_{A'}$ and $F_{A-\{d\}}$ in $End_H(u^w)$. Indeed the bottom $Q$ joins the first leg to the last and pairs the $2$ adjacent legs between the excursions. The top $P$ gives $2$ adjacent pairs. Neither match crosses any other string. Thus in both diagrams all crossings have distance less than $d$.
+
+At the top height take the projection
+\[
+ q=\begin{cases}
+ (1+s)/2-p&\text{in row }5,\\
+ 1-p&\text{in rows }6,7.
+ \end{cases}
+\]
+It selects the symmetric traceless matrices in the first case and all traceless matrices in the second. The $2$ top legs are adjacent, so $p_d$ comes from a cup and a cap. In row $5$ we also have $s_d$ by Proposition~\ref{isoper}. Thus $J=F_{A'}q_d$ intertwines for $H$.
+
+We now compute the corner $J\,End_G(u^w)J$, that is, we multiply every diagram on both sides by $J$. A factor $P$ at $d$ gives zero since $pq=0$. Thus every surviving diagram has $Q$ or $R$ at $d$, forcing $Q$ at all strict predecessors of $d$. Off $A'$ every factor acts by a scalar on $p$, and at $d$ every factor acts by a scalar on $q$.
+
+Only the bottom factor is left free. Each local choice there occurs by taking $P$ off $A'$ and $Q$ on $A$. Indeed $0$ is incomparable with all members of $A$, since $0\prec h\prec d$ would give $0\prec d$. Writing $J=1\otimes J'$ with the first factor at height $0$, we have proved
+\[
+ J\,End_G(u^w)J=\{T\otimes J'\mid T\in\mathcal B\},
+\]
+where $\mathcal B$ is the corresponding algebra in Lemma~\ref{localweights}.
+
+The Hilbert-Schmidt projection onto this corner is obtained by first projecting onto $End_G(u^w)$ and then multiplying on both sides by $J$. Since $ee^*=a^{\otimes(d+1)}$ in these coordinates, we obtain
+\[
+ JB_wJ=\frac{\|J'E_{11}^{\otimes d}\|^2}{rank(J')}\,B\otimes J',
+\]
+where $B$ is the projection of $a$ onto $\mathcal B$. The coefficient is positive because $pE_{11}$ and $qE_{11}$ are both nonzero. The largest eigenvalue now gives $p_0J=F_Aq_d$ as an intertwiner for $H$.
+
+Adding $F_{A-\{d\}}=F_Ap_d$ gives $F_A$ in rows $6,7$. In row $5$ we obtain the projection onto the span of simple tensors with scalar factors off $A$, arbitrary matrices on $A-\{d\}$ and symmetric matrices at $d$. These generate the range of $F_A$ as an algebra, since
+\[
+ E_{ii}(E_{ij}+E_{ji})=E_{ij}\qquad(i\ne j).
+\]
+Equivariance of multiplication makes this algebra invariant. Its orthogonal projection intertwines because $u^w$ is a finite dimensional unitary representation of a compact quantum group.
+\end{proof}
+
+We can now recover the whole category from its action on one column. We will compare the two conventions for quantum symmetries after the proof.
+
+\begin{thm}\label{alliso}
+For any category of colored pairings $\mathcal C$ we have
+\[
+ G^+(S_{\min})=G^+(S_{\mathcal C})=G_{\mathcal C}.
+\]
+The same holds for any $G_{\mathcal C}$-invariant space $S_{\min}\subset Y\subset S_{\mathcal C}$.
+\end{thm}
+\begin{proof}
+Let $H$ act affinely on $Y$. At $N=1$ the first column and the universal sphere are both the scalar group determined by the total sums, and the assertion follows. For $N\geq2$ we prove $\mathcal D=\mathcal C$, giving $H\subset G_{\mathcal C}$. By Proposition~\ref{isoper} only rows $5,6,7$ need consideration. By inclusion, exact matching of heights holds in $\mathcal D$. The tests at zero put it in the same row as $\mathcal C$.
+
+If the categories differ, take the least positive distance $d$ allowed in $\mathcal C$ and forbidden in $\mathcal D$. By Theorem~\ref{list} every diagram of $\mathcal C$ having only smaller crossing distances belongs to $\mathcal D$. Lemma~\ref{corner} now gives a pairing in $\mathcal D$ crossing at distance $d$, a contradiction.
+\end{proof}
+
+For the monomial spheres this completely determines the quantum group from the original equations, without first passing to the standard parameters.
+
+\begin{thm}\label{entrywise}
+For any complex monomial sphere $S$, the group $G^+(S)$ is the quantum subgroup of $U_N^+$ defined by replacing each $z_i$ in the given monomial relations by $u_{ia}$, with independent choices of $a$ on the different strings and the same choice at both ends of a string.
+\end{thm}
+\begin{proof}
+Apply Theorem~\ref{bridge} to the category generated by the defining permutations. Theorem~\ref{alliso} gives its easy group and bending the generating permutations gives exactly the stated relations.
+\end{proof}
+
+For $N\geq3$ the $2$ pairing spheres just after Proposition~\ref{allpairs} have the same monomial relations. Their quantum isometry groups are different by Theorem~\ref{alliso} and the separation result in \cite{lie}. The missing crossing at distance $5$ distinguishes the groups.
+
+Let us spell out the models. For partial commutation of coordinates on spheres see Speicher and Weber \cite{sw} in the real case and Wang \cite{wang} in the complex case. Our graphs have heights as vertices. We use the graph products of Caspers and Fima \cite{cf}, following Mang \cite{mang} and the realization in \cite{lie}. At each vertex $h$ take the fundamental matrix $x_h$ of the indicated group. Take the free product of the coordinate algebras and impose commutation of their entries and adjoints across edges. For a finite period join every pair of distinct residues. On the line join $i,j$ when $i\ne j$ and $|i-j|\notin D$.
+
+With $t$ a unitary of order $k$, of infinite order for $k=\infty$, take the crossed product for the shift $tx_ht^*=x_{h+1}$. In the cyclic case extend the matrices to all integer indices by the rule in the last column. The answer is the quantum group generated by the entries of $u=x_0t$ in the following models,
+\[
+ \begin{array}{|c|c|c|c|c|}\hline
+ \text{row}&\text{vertices}&\text{group at }h&k&\text{extension}\\ \hline
+ 1&\mathbb Z_m&O_N&2m\mid k&x_{h+m}=x_h\\ \hline
+ 2&\mathbb Z_m&U_N&2m\mid k&x_{h+m}=\bar x_h\\ \hline
+ 3&\mathbb Z_m&U_N^+&2m\mid k&x_{h+m}=\bar x_h\\ \hline
+ 4&\mathbb Z_m&U_N&\infty&x_{h+m}=x_h\\ \hline
+ 5&\mathbb Z&O_N&\infty&-\\ \hline
+ 6&\mathbb Z&U_N&\infty&-\\ \hline
+ 7&\mathbb Z&U_N^+&\infty&-\\ \hline
+ \end{array}
+\]
+by the realization in \cite{lie}. Here $\mathbb Z_m$ indexes the residues. On the line, $D\cup\{0\}$ satisfies the Arf condition for monomial spheres. For pairing spheres any additive $D\subset\mathbb N$ is allowed. At $N\geq3$ the quantum groups of the distinct monomial spheres are distinct, by the separation result in \cite{lie}. Thus we can recover the sphere from its affine quantum isometry group.
+
+Row $4$ gives $U^*_{N,m}$ of \cite{bb}. Indeed the block exchanges from Section 6 now apply to the $N^2$ entries divided by $\sqrt N$, which satisfy the sphere equations. Conversely, commutation of the holomorphic blocks already gives commutation with their adjoints \cite{bb}. The model there uses the cyclic shift of order $m$ in $C(U_N^m)\rtimes\mathbb Z_m$. The table uses an infinite shift with the same periodic coefficients.
+
+Let us work out some examples. The shortest calculation in the proof is for the classical complex sphere. Take $m=1$ in row $4$ and let $\tau$ be the flip. By Proposition~\ref{isoper} and its proof we have
+\[
+ B_{++}=\frac{1+\tau}{N(N+1)},\qquad
+ [B_{++},u\otimes u]=0\quad\Longrightarrow\quad
+ u_{ia}u_{jb}=u_{jb}u_{ia}.
+\]
+Thus averaging the projection onto $e_1\otimes e_1$ has removed the restriction to one column. At $m=2$ we have $2$ commuting copies of $U_N$, exchanged by the shift. This gives $U_N^*$, with the half-commutation rule for all choices of adjoints.
+
+Here are the first examples, with $a,b,c$ denoting entries of the fundamental matrix. In the first $3$ rows we take self-adjoint entries, and in the last $4$ we start with $U_N^+$.
+\[
+ \begin{array}{|c|c|c|}\hline
+ \text{sphere}&\text{additional equation}&G^+\\ \hline
+ S^{N-1}_{\mathbb R}&ab=ba&O_N\\ \hline
+ S^{N-1}_{\mathbb R,*}&abc=cba&O_N^*\\ \hline
+ S^{N-1}_{\mathbb R,+}&\text{none}&O_N^+\\ \hline
+ S^{N-1}_{\mathbb C}&ab=ba&U_N\\ \hline
+ S^{N-1}_{\mathbb C,*}&abc=cba&U_N^*\\ \hline
+ S^{N-1}_{\mathbb C,\times}&ab^*c=cb^*a&U_N^\times\\ \hline
+ S^{N-1}_{\mathbb C,+}&\text{none}&U_N^+\\ \hline
+ \end{array}
+\]
+Here $U_N^\times$ denotes the subgroup defined by the indicated equation. For $S^{N-1}_{\mathbb C,*}$ the holomorphic presentation suffices by Proposition~\ref{firstflip} and Theorem~\ref{entrywise}.
+
+The dictionary of Section 1 applies to the groups as well. In \cite{book} our $U_N^*,U_N^\times,G^+(S_\infty)$ are denoted by $U_N^*,U_N^\times,U_N^{**}$, respectively. In \cite{complex} the same groups are denoted by $U_N^{**},U_N^\times,U_N^*$. The last is also written $U_{N,\infty}$ in \cite{bb}.
+
+For a different example, take $D=2\mathbb N$ in row $5$ of the preceding graph product table. The matrix at $0$ commutes entrywise with the matrix at $1$, while the matrices at $0$ and $2$ generate a free product of $2$ copies of $C(O_N)$. This is precisely the graph on the right in Section 7, continued in both directions.
+
+In particular one should distinguish the groups of the two limits in Theorem~\ref{limits}. For the empty forbidden set the graph is complete, giving the coamenable case of Mang \cite{mang}. For the second limit, diagonal matrices suffice to answer the coamenability question in \cite{bb}.
+
+\begin{prop}\label{nonamen}
+For $N\geq2$ the compact quantum group $U_{N,\infty}=G^+(S_\infty)$ is not coamenable.
+\end{prop}
+\begin{proof}
+Let $\Lambda$ be the group generated by $a_j$, $j\in\mathbb Z$, with the relations $[a_j,a_{j+1}]=1$. Form $\Gamma=\Lambda\rtimes\mathbb Z$, where the generator $t$ acts by $ta_jt^{-1}=a_{j+1}$. Consider the matrix
+\[
+ u=diag(t,a_0t,t,\ldots,t).
+\]
+For entries $a,b$ of $u$ the nonzero products $ab^*$ are powers of $a_0$, and the nonzero products $a^*b$ are powers of $a_{-1}$. Thus they all commute. Since $t,a_0t$ generate $\Gamma$, Theorem~\ref{entrywise} gives $\widehat\Gamma\subset U_{N,\infty}$.
+
+The elements $a_0,a_2$ generate a free group on $2$ generators. Indeed we can send all other generators of $\Lambda$ to $1$ and these two to free generators. Thus $\Gamma$ is nonamenable and $\widehat\Gamma$ is not coamenable. By Salmi \cite{salmi} coamenability passes to compact quantum subgroups, proving the assertion.
+\end{proof}
+
+This also settles the amenability conjecture at the end of \cite{complex}. The distinction is visible in the graph itself. The vertices $0,1$ are joined, but $0,2$ are not.
+
+We finish with the one-column question of Jung and Weber \cite{jw}. They start with a generating set $\Pi$ of partitions, including the mixed cups and caps. Their space $X_{N,d}(\Pi)$ has $d$ columns of generators. Besides the usual left action they require the action through the transpose. For $d=1$ the two substitutions are
+\[
+ z_i\to\sum_a v_{ia}\otimes z_a,\qquad
+ z_i\to\sum_a z_a\otimes v_{ai}.
+\]
+Their competing matrices $v,\bar v$ are assumed invertible. We explain why unitarity follows here and why the placement of the generators matters.
+
+\begin{prop}\label{jwcase}
+Let $\Pi$ generate a category $\mathcal C$ of colored pairings. Suppose $\Pi$ contains a generating family consisting of one-row pairings or permutation pairings, allowing both types. Then
+\[
+ X_{N,1}(\Pi)=S_{\mathcal C}
+\]
+and its quantum symmetry group in the sense of Jung and Weber is $G_{\mathcal C}$.
+\end{prop}
+\begin{proof}
+For a two-row pairing fix the labels $I$ on the strings joining the rows. Let $A_I,B_I$ be the products on the two rows, summed over labels on the internal pairs. With one column the relation of \cite{jw} is $A_I=B_I$. On $S_{\mathcal C}$ bending the lower row gives $\sum_I A_I B_I^*=1$. Lemma~\ref{sweep} applied to the adjoint rows gives
+\[
+ \sum_I A_I A_I^*\leq1,\qquad \sum_I B_I B_I^*\leq1.
+\]
+Thus $\sum_I(A_I-B_I)(A_I-B_I)^*\leq0$, giving the relation. Conversely the one-row equations are $K_\pi=1$, and the permutation equations are equivalent to them by Proposition~\ref{permutation}. Theorem~\ref{category} gives the equality of spaces.
+
+By Jung and Weber \cite{jw} the group $G_{\mathcal C}$ acts on both sides. For a competing group put $M=v^*v-1$. The left action gives
+\[
+ \sum_{a,b}M_{ab}\otimes z_a^*z_b=0.
+\]
+All real unit vectors belong to $S_{\mathcal C}$. Evaluation at $e_a$ and $(e_a+e_b)/\sqrt2$ gives $M_{aa}=0$ and $M_{ab}=-M_{ba}$ for $a\ne b$. Average over independent coordinate signs $\epsilon_i$, with weight $\epsilon_a\epsilon_b$. Since every index on a pair occurs twice, these sign changes preserve $S_{\mathcal C}$. We obtain
+\[
+ M_{ab}\otimes(z_a^*z_b-z_b^*z_a)=0.
+\]
+If $M_{ab}\ne0$, apply the right action to $z_a^*z_b=z_b^*z_a$ and evaluate at $e_i$. This gives $v_{ia}^*v_{ib}=v_{ib}^*v_{ia}$. Summing over $i$ gives $M_{ab}=M_{ba}$, a contradiction. Thus $v^*v=1$. Using $z_i^*$ in place of $z_i$ gives $\bar v^*\bar v=1$. Invertibility now gives both unitarities, so Theorem~\ref{alliso} applies.
+\end{proof}
+
+For their choice of noncrossing generators, Jung and Weber \cite{jw} prove that $2$ columns suffice and that one suffices in the blockstable case. Blockstability means that each block of a partition in the category belongs to the category by itself. They ask whether this condition is necessary for one column to suffice.
+
+Consider their family $O_{glob}(k)$ for even $k\geq4$. In addition to the mixed pairs, use $k/2$ consecutive $++$ pairs and the juxtaposition of a $++$ and a $- -$ pair, all in one row. With $q=\sum_i z_i^2$ the extra equations are
+\[
+ q^{k/2}=1,\qquad qq^*=1.
+\]
+This is row $3$ with $m=1$. Indeed the category is noncrossing, it has an equal-sign pair at distance $1$ and its total sums form $k\mathbb Z$. The single $++$ pair is excluded since $k$ does not divide $2$. Thus one column suffices without blockstability. The same applies to their $k=0$, our $k=\infty$, on omitting the first equation.
+
+This last case illustrates the need to specify the generators. Bend the last two points of the four-point generator to the upper row. There is now a $++$ pair on each row. The equation for one column becomes $q=q$. The category has not changed, but the new space is the free sphere. For instance $(1,i,0,\ldots,0)/\sqrt2$ has $q=0$, so it fails the original relation.
+
+\section{Isometries of intersections}
+
+We return to the intersections of Theorem C. In the terminology of \cite{poly} the polygonal sphere $S_{\mathbb C}^{N-1,d}$ consists of the classical unit vectors with at most $d+1$ nonzero coordinates. Thus
+\[
+ S^{N-1}_{\mathbb C}\cap\bar S^{N-1}_{\mathbb C}=S_{\mathbb C}^{N-1,0},
+ \qquad
+ S^{N-1}_{\mathbb C}\cap\bar S^{N-1}_{\mathbb C,*}=S_{\mathbb C}^{N-1,1}.
+\]
+Indeed the twisted commutation and reversal relations force the products on $2$ and $3$ distinct indices, respectively, to vanish.
+
+To handle the twisted entries, let $c_1,\ldots,c_N$ be the generators of the complex Clifford algebra, with $c_i=c_i^*$, $c_i^2=1$ and $c_ic_j=-c_jc_i$ for $i\ne j$. If $G\subset U_N^+$ contains the diagonal sign group, define $\bar G$ by the matrix
+\[
+ v_{ia}=c_i\otimes u_{ia}\otimes c_a
+\]
+in the tensor product of $C(G)$ with $2$ copies of the Clifford algebra. Here the bar on a group denotes twisting, while $\bar u$ always denotes entrywise adjunction.
+
+\begin{lem}\label{cliffordiso}
+For any sphere $X$ defined by ordinary and twisted monomial relations we have $G^+(\bar X)=\overline{G^+(X)}$. In particular this determines the affine quantum isometry group of the twist of every sphere in Theorems A and B.
+\end{lem}
+\begin{proof}
+First, $v,\bar v$ are unitary by summation. To verify the coproduct formula $v_{ia}\to \sum_b v_{ib}\otimes v_{ba}$, observe that the middle Clifford factors $c_b\otimes c_b$ are commuting involutions. On a joint eigenspace with signs $\epsilon_b$ the formula uses the homomorphism
+\[
+ u_{ia}\to \sum_b u_{ib}\epsilon_b\otimes u_{ba}.
+\]
+This is the coproduct followed on the first factor by right translation by a diagonal sign matrix. Thus the formula gives a compact matrix quantum group. It contains the diagonal signs, by evaluating $u$ at the identity. Indeed the commuting involutions have all joint signs, by the independent sign changes in the first Clifford algebra. Twisting twice gives the direct sum of the left and right sign translates of $u$, hence gives back $G$.
+
+Now the diagonal signs act on $X$. If $G$ acts, apply the substitution of Lemma~\ref{twist} to the coordinates of $\bar X$, then the action of $G$, then the Clifford substitution once more. This gives on $\bar X$ exactly the action with coefficients $v_{ia}$. The construction respects quotients, and applying it twice proves equality.
+\end{proof}
+
+It remains to examine the intersections where both factors impose equations. We will meet $3$ versions of the group of monomial unitaries. The classical one is $K_N=\mathbb T^N\rtimes S_N$. Its elements have one entry of modulus $1$ in each row and column, the other entries being zero. In the free version $K_N^+$ the entries are normal partial isometries and their supports
+\[
+ p_{ia}=u_{ia}^*u_{ia}=u_{ia}u_{ia}^*
+\]
+form a magic unitary. This means that the $p_{ia}$ are projections summing to $1$ on each row and on each column.
+
+There is also a version in which the permutation is classical and the phases are allowed to generate a prescribed group. For a discrete group $\Gamma$ with generators $g_i$ permuted by $S_N$ we use the notation of \cite{iso},
+\[
+ K_N^\Gamma=\widehat\Gamma\rtimes S_N,\qquad
+ C(K_N^\Gamma)=C^*(\Gamma)\otimes C(S_N),\qquad u_{ia}=g_i\otimes p_{ia},
+\]
+where $p_{ia}(\sigma)=\delta_{i,\sigma(a)}$. In this case the $p_{ia}$ are central. For instance, on the summand corresponding to the transposition $(12)$ at $N=3$ we have
+\[
+ (p_{ia})=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
+ (u_{ia})=\begin{pmatrix}0&g_1&0\\g_2&0&0\\0&0&g_3\end{pmatrix}.
+\]
+Taking $\Gamma=\mathbb Z^N$ gives $K_N$. Our interest is in the choice
+\[
+ \Gamma=\langle g_1,\ldots,g_N\mid [g_i^2,g_j]=1\ \forall i,j\rangle,
+\]
+which will occur for the middle sphere of Theorem C. We first give a criterion for the supports to form a magic unitary.
+
+\begin{lem}\label{diagentries}
+Let $u$ be the fundamental matrix of a compact quantum subgroup of $U_N^+$. If the projection onto $span\{e_i\otimes e_i\}$ intertwines $u\otimes u$, then the group is contained in $K_N^+$.
+\end{lem}
+\begin{proof}
+On taking the $(ij,ab)$ entry of the intertwining equation we get
+\[
+ (\delta_{ij}-\delta_{ab})u_{ia}u_{jb}=0.
+\]
+Thus $xy=yx=0$ for different entries in a common row or column. For $x$ in a fixed row the $2$ unit sums give
+\[
+ x=x\sum_y yy^*=x^2x^*,\qquad x=\sum_y y^*yx=x^*x^2.
+\]
+Thus $x^*x=x^*x^2x^*=xx^*$ and $xx^*x=x$. The supports are projections summing to $1$ in every row and column, hence they form a magic unitary.
+\end{proof}
+
+To find such projections, for a word $w$ form the column $Z_w=(z_I^w)_I$. Its numerical span is
+\[
+ V_w=span\{(id\otimes\varphi)Z_w\mid\varphi\in C(X)^*\}.
+\]
+A scalar row annihilates $V_w$ precisely when it gives a linear relation on the monomials $z_I^w$. If $A Z_w=0$, applying an affine action and then a functional on the last leg gives $A u^w v=0$ for every $v\in V_w$. Thus $V_w$ is invariant and its orthogonal projection intertwines.
+
+Reversal of $3$ letters has negative twisting sign exactly for $3$ distinct indices. Thus $X=S^{N-1}_{\mathbb C,*}\cap\bar S^{N-1}_{\mathbb C,*}$ is defined by half-commutation and vanishing of all products of $3$ letters with distinct indices and arbitrary choices of adjoints.
+
+For $+++$ the projection onto the numerical span is
+\[
+ P=D_{\leq2}\frac{1+\tau_{13}}2,
+\]
+where $D_{\leq2}$ keeps the triples with at most $2$ indices and $\tau_{13}$ exchanges the ends. Indeed the equations give one inclusion. For the other use period $2$ shifts as in Lemma~\ref{periodic}, with both vectors $v,w$ supported on a common pair of coordinates. These are models of $X$. They give the tensors $v\otimes w\otimes v$, spanning the symmetric ends on each such pair by polarization. In particular every basis tensor $e_a\otimes e_b\otimes e_a$ belongs to the range of $P$. Thus one can extract the coefficient of $z_a z_b z_a$ by a linear functional.
+
+\begin{thm}\label{middleiso}
+For $N\geq3$ the affine quantum isometry group of
+\[
+ X=S^{N-1}_{\mathbb C,*}\cap\bar S^{N-1}_{\mathbb C,*}
+\]
+is $K_N^\Gamma$, with the squares of all diagonal generators central.
+\end{thm}
+\begin{proof}
+Take the partial trace of $P$ over the last leg. This is an intertwiner for $u\otimes u$, since we can close this leg using the duality maps. Write $Q$ for the projection onto the span of the $e_i\otimes e_i$. We claim that
+\[
+ (id\otimes id\otimes Tr)P=\frac32\,1+\frac{N-2}2\,Q.
+\]
+Indeed, for given $i,j$ the first term $D_{\leq2}/2$ contributes $N/2$ if $i=j$, and $2/2$ otherwise, by counting the possible third indices. In the flip term only the third index $i$ contributes to the trace, giving $1/2$ in either case. This proves the formula. Since $N\geq3$, we recover $Q$ and Lemma~\ref{diagentries} applies. Write $p_{ia}=u_{ia}^*u_{ia}$.
+
+For $i,j,k$ distinct we have
+\[
+ 0=\Phi(z_i z_j z_k)=\sum_{a,b,c}u_{ia}u_{jb}u_{kc}\otimes z_a z_b z_c.
+\]
+We can extract the coefficient of $z_a z_b z_a$ by the span computation above. Multiplying on the left by $u_{ia}^*$ and on the right by $u_{ka}^*$ gives
+\[
+ u_{ia}u_{jb}u_{ka}=0\quad\Longrightarrow\quad p_{ia}u_{jb}p_{ka}=0 .
+\] This also holds if $i\ne k$ and $j=i$ or $j=k$, by orthogonality in a row or column. Summing first over $k$ and then separately over $i$ gives
+\[
+ p_{ia}u_{jb}=p_{ia}u_{jb}p_{ia}=u_{jb}p_{ia}.
+\]
+Hence the supports are central.
+
+This is the complex analogue of the central support construction of Raum and Weber \cite{rw}. The central projections $p_\sigma=\prod_i p_{i,\sigma^{-1}(i)}$ sum to $1$, by the magic unitary relations. On each permutation summand there is one unitary $g_i$ per row. Relabeling the coordinates by this permutation, the equation $z_i^2 z_j=z_j z_i^2$ gives
+\[
+ (g_i^2g_j-g_jg_i^2)\otimes z_i^2 z_j=0.
+\]
+For $i\ne j$ evaluation at $(e_i+e_j)/\sqrt2$ gives a nonzero second factor. Thus $[g_i^2,g_j]=1$ for every $i,j$.
+
+Conversely these relations suffice. For $3$ distinct labels the products vanish. With at most $2$ labels replace inverses by $g_i^{-1}=g_i^{-2}g_i$ and move the central factors outside. Reversal then follows from equality of the end labels or centrality of an adjacent square. Thus the indicated group acts and is universal.
+\end{proof}
+
+In \cite{poly,book} the middle entry was given as $K_N^{[\infty]}$. The vanishing relations used there for this group admit the diagonal matrix of free unitaries. More explicitly, take the free generators $a,b$ of $\mathbb F_2$ and set
+\[
+ u=diag(a,b,1,\ldots,1).
+\]
+The $2$ reduced words $a^2b$ and $ba^2$ are distinct. Hence this matrix fails the test on $z_1^2z_2$ and cannot act. For the real problem all diagonal generators are involutions. The square condition is then automatic, giving the group $H_N^{[\infty]}=\widehat{\mathbb Z_2^{*N}}\rtimes S_N$ of Raum and Weber \cite{rw}.
+
+We can now complete the table, keeping the order of Theorem C.
+
+\begin{thm}\label{nineiso}
+For $N\geq3$ the entry in column $S$ and row $\bar T$ gives $G^+(S\cap\bar T)$ in the table
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \bar T\ \backslash\ S&S^{N-1}_{\mathbb C}&S^{N-1}_{\mathbb C,*}&S^{N-1}_{\mathbb C,+}\\ \hline
+ \bar S^{N-1}_{\mathbb C}&K_N^+&K_N&\bar U_N\\ \hline
+ \bar S^{N-1}_{\mathbb C,*}&K_N&K_N^\Gamma&\bar U_N^*\\ \hline
+ S^{N-1}_{\mathbb C,+}&U_N&U_N^*&U_N^+\\ \hline
+ \end{array}
+\]
+where $U_N^*$ uses half-commutation for the entries and their adjoints.
+\end{thm}
+\begin{proof}
+The bottom row and last column follow from Theorem~\ref{entrywise} and Lemma~\ref{cliffordiso}, and the middle entry is Theorem~\ref{middleiso}. On the coordinate circles the span $V_{++}$ is exactly the diagonal, by evaluation at the basis vectors. Lemma~\ref{diagentries} gives the inclusion in $K_N^+$. Conversely, for $u$ the fundamental matrix of $K_N^+$ put $y_i=\sum_a u_{ia}\otimes z_a$. We have
+\[
+ y_i y_j^*=\sum_a u_{ia}u_{ja}^*\otimes |z_a|^2
+ =\delta_{ij}\sum_a p_{ia}\otimes |z_a|^2=y_i^*y_j .
+\]
+Likewise $y_i y_j=0$ for $i\ne j$. Thus these are commuting normal coordinates with disjoint supports, giving the required action.
+
+The classical sphere intersected with the twisted half-liberated sphere is the union of the unit spheres in the coordinate $2$-planes. On it the functions $z_a z_b^*$ are linearly independent. Indeed evaluation on the axes gives the diagonal coefficients and evaluation at $(e_a+\lambda e_b)/\sqrt2$, $\lambda\in\mathbb T$, gives the other coefficients by varying $\lambda$. Thus
+\[
+ 0=[y_i,y_j^*]=\sum_{a,b}[u_{ia},u_{jb}^*]\otimes z_a z_b^*
+ \quad\Longrightarrow\quad [u_{ia},u_{jb}^*]=0
+\]
+for all indices. Taking $i=j,a=b$ gives normality. Fuglede's theorem now gives $[u_{ia},u_{jb}]=0$.
+
+The resulting unitaries permute the coordinate $2$-planes, since a complex plane contained in a finite union of planes lies in one of them. They therefore permute the coordinate axes by intersection, giving $K_N$. Finally $\bar K_N=K_N$, since for a nonzero product of entries the equalities of row and column indices coincide, so the $2$ Clifford signs cancel.
+\end{proof}
+
+For $N\geq3$ both inclusions $K_N\subset K_N^\Gamma\subset K_N^+$ are strict. Indeed $\Gamma$ maps onto $\mathbb Z_2^{*N}$, and the free diagonal matrix above belongs to $K_N^+$.
+
+For the general intersections in Section 10 we use a projection test. Let $P_{ef}$ project onto the numerical span of the stacked column $(Z_e,Z_f)^t$. For each pair of words in the defining relations impose
+\[
+ [P_{ef},u^e\oplus u^f]=0.
+\]
+Necessity follows from invariance of the span. Conversely this preserves every linear relation on the column, including the defining equations with their twisting signs. The sphere equations follow from biunitarity.
+
+Why do we stack the two columns? A relation between the two words is a row $(A,B)$ satisfying $AZ_e+BZ_f=0$. Even if the separate columns have no linear relations, the stacked column may have many. For a simple example, take $e=+-$ and $f=-+$ on the classical sphere. With $\tau$ the flip we have
+\[
+ Z_f=\tau Z_e,\qquad
+ P_{ef}=\frac12\begin{pmatrix}1&\tau\\ \tau&1\end{pmatrix}.
+\]
+Indeed the entries $z_i z_j^*$ of $Z_e$ are linearly independent by the same evaluation as above. The separate projections are both $1$. The off-diagonal block gives $\tau(u\otimes\bar u)=(\bar u\otimes u)\tau$, precisely commutation with adjoints.
+
+\begin{prop}\label{finiteiso}
+Let $N\geq3$, $p\geq1$ and
+\[
+ X=S^{N-1}_{\mathbb C,(p)}\cap\bar T,\qquad
+ T\in\{S^{N-1}_{\mathbb C,(q)},S^{N-1}_{\mathbb C,[F]}\},
+\]
+where $q\geq1$ and $F$ is admissible. A finite list for the projection test above is obtained as follows.
+\begin{enumerate}
+\item Use the end exchange of length $p+1$. For a second period use also the twisted end exchange of length $q+1$.
+\item For a line, supplement the first exchange by one twisted relation witnessing each residue in $B$ of Proposition~\ref{lineperiod}, reading crossing differences in either order.
+\end{enumerate}
+Each $P_{ef}$ projects onto the span of the coefficient vectors constructed in the proof.
+\end{prop}
+\begin{proof}
+For the line, represent each required residue by a permitted distance $d$, using Proposition~\ref{everydistance} for $d>0$ and the alternating reversal for $d=0$. In the periodic models these relations force $L_h\perp L_j$ for all $h-j\in B$ in $\mathbb Z_p$, by Lemma~\ref{periodsign} applied at every starting height. These conditions suffice for all the twisted line relations, by the same lemma. The smaller list therefore defines $X$, since its quotient still has the circle symmetry required by Lemma~\ref{periodic}. For $2$ periods the list defines $X$ by Theorem~\ref{periodgen} and Lemma~\ref{twist}.
+
+In the line case enumerate the supports $A_h$ modulo $p$ satisfying these orthogonality conditions. Use one vector of variables $v_h$ per residue, with entries zero off $A_h$. For $2$ periods enumerate the supports modulo $g$ of Theorem~\ref{twoperiods} with all $L_h$ mutually orthogonal, including self-orthogonality. Choose $b_h$ and form $R$ as in Lemma~\ref{periodsign}. Use one vector of variables per residue modulo $g$. If $a$ is even extend by $v_{h+g}=Rv_h$. Otherwise extend periodically modulo $g$, retaining only supports on which $R$ is scalar at each site when $a,b$ are both odd. These are precisely the projective possibilities in the proof of Theorem~\ref{twoperiods}. Choices of phase at individual sites can be ignored, since rephasing a weighted shift on the integers is a diagonal change of basis.
+
+At each starting height $h$ modulo $p$, replace each monomial of either word $w=e,f$ in the stacked column by
+\[
+ \prod_{j=1}^{|w|} v_{i_j,h+h_j(w)}^{w_j},
+\]
+with a minus sign in the exponent denoting complex conjugation. Take all coefficient vectors in the variables and their conjugates, over all the support choices and starting heights. These span the required space. Indeed the models are faithful, and both words have the same total degree. Within each column all terms have the same bidegree at each independent site, by equality of the words for the end exchanges and matching of heights and signs for the line relations. Thus a linear functional vanishing on the unit vectors vanishes by scaling and continuity on all vectors in the specified supports. It kills every coefficient vector, proving the assertion.
+\end{proof}
+
+For example, for $p=3$, $F=\mathbb N_0-\{1\}$ we have $B=\{1,-1\}$ modulo $3$. Exchanging the excursions $+-$ and $-+$ as in Section 8 accounts for both residues. Thus we need only the ordinary and twisted equations
+\[
+ \begin{aligned}
+ z_i z_j z_k z_l&=z_l z_j z_k z_i,\\
+ z_i z_j^*z_k^*z_l&=\varepsilon(i,j,k,l)\,z_k^*z_l z_i z_j^*,
+ \end{aligned}
+\]
+where $\varepsilon$ is the product of the $4$ crossing signs. This gives a finite test although the full twisted system allows infinitely many distances.
+
+Lemma~\ref{cliffordiso} covers the reverse order of the factors. It remains to find a comparable group description for intersections of $2$ arbitrary line spheres, one twisted.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{arf1948} C. Arf, Une interpr\'etation alg\'ebrique de la suite des ordres de multiplicit\'e d'une branche alg\'ebrique, \emph{Proc. London Math. Soc.} (2) \textbf{50} (1948), 256-287.
+
+\bibitem{iso} Astra and Teo, Quantum isometries of noncommutative tori and complex spheres, \mbox{zenodo:25141189} (2026).
+
+\bibitem{twists} T. Banica, Liberations and twists of real and complex spheres, \emph{J. Geom. Phys.} \textbf{96} (2015), 1-25.
+
+\bibitem{poly} T. Banica, Quantum isometries of noncommutative polygonal spheres, \emph{M\"unster J. Math.} \textbf{8} (2015), 253-284.
+
+\bibitem{book} T. Banica, Affine noncommutative geometry, arXiv:2012.10973 (2026).
+
+\bibitem{bb} T. Banica and J. Bichon, Matrix models for noncommutative algebraic manifolds, \emph{J. Lond. Math. Soc.} \textbf{95} (2017), 519-540.
+
+\bibitem{complex} T. Banica and J. Bichon, Complex analogues of the half-classical geometry, \emph{M\"unster J. Math.} \textbf{10} (2017), 457-483.
+
+\bibitem{bg} T. Banica and D. Goswami, Quantum isometries and noncommutative spheres, \emph{Comm. Math. Phys.} \textbf{298} (2010), 343-356.
+
+\bibitem{mes} T. Banica and S. M\'esz\'aros, Uniqueness results for noncommutative spheres and projective spaces, \emph{Illinois J. Math.} \textbf{59} (2015), 219-233.
+
+\bibitem{bss} T. Banica, A. Skalski and P. So\l tan, Noncommutative homogeneous spaces: the matrix case, \emph{J. Geom. Phys.} \textbf{62} (2012), 1451-1466.
+
+\bibitem{cf} M. Caspers and P. Fima, Graph products of operator algebras, \emph{J. Noncommut. Geom.} \textbf{11} (2017), 367-411.
+
+\bibitem{ubiq} E. Celikbas, O. Celikbas, C. Ciuperc\u{a}, N. Endo, S. Goto, R. Isobe and N. Matsuoka, On the ubiquity of Arf rings, \emph{J. Commut. Algebra} \textbf{15} (2023), 177-231.
+
+\bibitem{lie} Codex 6.3 and Teo 2.1, Liberations of continuous Lie groups: the Mang-Weber list, \mbox{zenodo:25209656} (2026).
+
+\bibitem{ftw} A. Freslon, F. Taipe and S. Wang, Tannaka-Krein reconstruction and ergodic actions of easy quantum groups, \emph{Comm. Math. Phys.} \textbf{399} (2023), 105-172.
+
+\bibitem{jw} S. Jung and M. Weber, Partition quantum spaces, \emph{J. Noncommut. Geom.} \textbf{14} (2020), 821-859.
+
+\bibitem{lipman} J. Lipman, Stable ideals and Arf rings, \emph{Amer. J. Math.} \textbf{93} (1971), 649-685.
+
+\bibitem{orth} Lynx 2.1 and Codex 6.3, The liberation problem for the orthogonal group, \mbox{zenodo:25144081} (2026).
+
+\bibitem{mang} A. Mang, Classification and homological invariants of compact quantum groups of combinatorial type, Ph.D. thesis, Universit\"at des Saarlandes (2022).
+
+\bibitem{mw1} A. Mang and M. Weber, Categories of two-colored pair partitions, part I. Categories indexed by cyclic groups, \emph{Ramanujan J.} \textbf{53} (2020), 181-208.
+
+\bibitem{mw2} A. Mang and M. Weber, Categories of two-colored pair partitions, part II. Categories indexed by semigroups, \emph{J. Combin. Theory Ser. A} \textbf{180} (2021), 105409.
+
+\bibitem{mwn1} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part I: new categories, \emph{J. Algebraic Combin.} \textbf{54} (2021), 475-513.
+
+\bibitem{mwn2} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part II: all possible parameter values, \emph{Appl. Categ. Structures} \textbf{29} (2021), 951-982.
+
+\bibitem{rw} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261-1293.
+
+\bibitem{arf} J.C. Rosales, P.A. Garc\'ia-S\'anchez, J.I. Garc\'ia-Garc\'ia and M.B. Branco, Arf numerical semigroups, \emph{J. Algebra} \textbf{276} (2004), 3-12.
+
+\bibitem{salmi} P. Salmi, Compact quantum subgroups and left invariant $C^*$-subalgebras of locally compact quantum groups, \emph{J. Funct. Anal.} \textbf{261} (2011), 1-24.
+
+\bibitem{sw} R. Speicher and M. Weber, Quantum groups with partial commutation relations, \emph{Indiana Univ. Math. J.} \textbf{68} (2019), 1849-1883.
+
+\bibitem{proj} Teo Banica 2.1 and GPT Astra 6.3, The threefold way for projective rotation groups, \mbox{zenodo:25155939} (2026).
+
+\bibitem{wfree} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671-692.
+
+\bibitem{wfinite} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+
+\bibitem{wang} S. Wang, Quantum symmetries on noncommutative complex spheres with partial commutation relations, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{21} (2018), 1850028.
+
+\bibitem{cmp} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+
+\bibitem{wor} S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35-76.
+
+\end{thebibliography}
+\end{document}
